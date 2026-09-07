@@ -8,8 +8,8 @@ import {
   LayoutDashboard,
   CreditCard,
   BarChart3,
-  Settings,
   TrendingUp,
+  Briefcase,
   ChevronLeft,
   ChevronRight,
   LogOut,
@@ -21,6 +21,7 @@ const navItems = [
   { href: "/dashboard/transactions", label: "Transactions", icon: CreditCard },
   { href: "/dashboard/shares", label: "Shares", icon: BarChart3 },
   { href: "/dashboard/investments", label: "Investments", icon: TrendingUp },
+  { href: "/dashboard/portfolio", label: "Portfolio", icon: Briefcase },
 ];
 
 function Sidebar({
