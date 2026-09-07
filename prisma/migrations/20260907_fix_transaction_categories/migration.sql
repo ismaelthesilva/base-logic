@@ -12,7 +12,7 @@
 
 UPDATE "FinanceTransaction"
 SET "category" = CASE
-  WHEN "tag" IN ('Work', 'Refund', 'Rent', 'Investment', 'Transfer') THEN 'Income'
+  WHEN "tag" IN ('Work', 'Refund', 'Investment', 'Transfer') THEN 'Income'
   ELSE 'Expense'
 END
 WHERE "userId" IS NOT NULL;
