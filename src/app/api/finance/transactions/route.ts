@@ -176,7 +176,9 @@ export async function POST(request: Request) {
         userId: auth.userId, // C2
         date: parseDate(row.date, "date"),
         tag: clamp(String(row.tag || "Other"), 80),
-        category: String(row.category || categoryFromTag(String(row.tag || "Other"))),
+        category: String(
+          row.category || categoryFromTag(String(row.tag || "Other"))
+        ),
         title: clamp(String(row.title), 200),
         currency: clamp(String(row.currency || "USD"), 3).toUpperCase(),
         amount: amt,

@@ -38,7 +38,10 @@ export async function GET(request: Request) {
 
     for (const tx of txs) {
       const d = new Date(tx.date);
-      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(
+        2,
+        "0"
+      )}`;
       if (!map[key]) map[key] = { month: key, income: 0, expense: 0 };
       const amt = Math.abs(tx.amount);
       if (tx.category === "Income") {

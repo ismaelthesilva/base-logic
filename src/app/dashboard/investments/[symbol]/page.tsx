@@ -184,10 +184,7 @@ export default function AssetDetailPage({
             <div className="space-y-4 animate-pulse">
               <div className="grid gap-6 md:grid-cols-3">
                 {[0, 1, 2].map((i) => (
-                  <div
-                    key={i}
-                    className="h-28 rounded-xl bg-zinc-800/60"
-                  />
+                  <div key={i} className="h-28 rounded-xl bg-zinc-800/60" />
                 ))}
               </div>
               <div className="h-48 rounded-xl bg-zinc-800/60" />
@@ -386,9 +383,7 @@ export default function AssetDetailPage({
                             {roeChartData.map((entry) => (
                               <Cell
                                 key={entry.year}
-                                fill={
-                                  entry.value >= 15 ? "#10b981" : "#6366f1"
-                                }
+                                fill={entry.value >= 15 ? "#10b981" : "#6366f1"}
                               />
                             ))}
                           </Bar>
@@ -447,9 +442,7 @@ export default function AssetDetailPage({
                             {marginChartData.map((entry) => (
                               <Cell
                                 key={entry.year}
-                                fill={
-                                  entry.value >= 10 ? "#10b981" : "#f59e0b"
-                                }
+                                fill={entry.value >= 10 ? "#10b981" : "#f59e0b"}
                               />
                             ))}
                           </Bar>

@@ -67,7 +67,8 @@ export async function PATCH(
       );
     data.avgCost = body.avgCost;
   }
-  if (body.currency !== undefined) data.currency = body.currency.trim().toUpperCase();
+  if (body.currency !== undefined)
+    data.currency = body.currency.trim().toUpperCase();
   if (body.purchaseDate !== undefined) {
     const d = new Date(body.purchaseDate);
     if (isNaN(d.getTime()))

@@ -98,17 +98,17 @@ function TxModal({
                   <option value="" disabled>
                     Pick a tag…
                   </option>
-                  {(Object.keys(TAG_GROUPS) as Array<keyof typeof TAG_GROUPS>).map(
-                    (group) => (
-                      <optgroup key={group} label={group}>
-                        {TAG_GROUPS[group].map((t) => (
-                          <option key={t} value={t}>
-                            {t}
-                          </option>
-                        ))}
-                      </optgroup>
-                    )
-                  )}
+                  {(
+                    Object.keys(TAG_GROUPS) as Array<keyof typeof TAG_GROUPS>
+                  ).map((group) => (
+                    <optgroup key={group} label={group}>
+                      {TAG_GROUPS[group].map((t) => (
+                        <option key={t} value={t}>
+                          {t}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
                 </select>
               </div>
               <div>
