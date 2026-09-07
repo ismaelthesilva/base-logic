@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import prisma from "@/lib/prisma";
+import { prisma } from "@/lib/prisma";
 import { getAuth, unauthorized } from "@/lib/api-auth";
 
 // ─── GET /api/finance/positions ────────────────────────────────────────────────
