@@ -117,9 +117,9 @@ export default function OverviewPage() {
       .catch(() => setLoading(false));
   }, []);
 
-  const totalIncome = stats?.monthly.reduce((sum, m) => sum + m.income, 0) ?? 0;
+  const totalIncome = stats?.monthly?.reduce((sum, m) => sum + m.income, 0) ?? 0;
   const totalExpense =
-    stats?.monthly.reduce((sum, m) => sum + m.expense, 0) ?? 0;
+    stats?.monthly?.reduce((sum, m) => sum + m.expense, 0) ?? 0;
 
   const pieData = [
     { name: "Income", value: totalIncome, color: "#10b981" },
