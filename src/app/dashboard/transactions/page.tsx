@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { formatCurrency } from "@/lib/format";
+import { TAG_GROUPS, categoryFromTag } from "@/lib/transaction-tags";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -51,6 +52,12 @@ function TxModal({
     (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
       setForm((f) => ({ ...f, [k]: e.target.value }));
 
+  // When the tag changes, auto-derive the category from the canonical mapping
+  const handleTagChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const tag = e.target.value;
+    setForm((f) => ({ ...f, tag, category: categoryFromTag(tag) }));
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const amt = parseFloat(form.amount);
@@ -78,6 +85,58 @@ function TxModal({
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-3">
+            {/* Tag first — it drives the category automatically */}
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <Label className="text-xs text-zinc-400">Tag</Label>
+                <select
+                  value={form.tag}
+                  onChange={handleTagChange}
+                  className="w-full mt-1 bg-zinc-800 border border-zinc-700 text-white text-sm rounded-md px-3 py-2"
+                  required
+                >
+                  <option value="" disabled>
+                    Pick a tag…
+                  </option>
+                  {(Object.keys(TAG_GROUPS) as Array<keyof typeof TAG_GROUPS>).map(
+                    (group) => (
+                      <optgroup key={group} label={group}>
+                        {TAG_GROUPS[group].map((t) => (
+                          <option key={t} value={t}>
+                            {t}
+                          </option>
+                        ))}
+                      </optgroup>
+                    )
+                  )}
+                </select>
+              </div>
+              <div>
+                <Label className="text-xs text-zinc-400">Category</Label>
+                {/* Read-only — derived from tag */}
+                <div
+                  className={`mt-1 rounded-md px-3 py-2 text-sm font-medium border ${
+                    form.category === "Income"
+                      ? "bg-emerald-900/40 border-emerald-700 text-emerald-400"
+                      : "bg-red-900/40 border-red-700 text-red-400"
+                  }`}
+                >
+                  {form.category || "—"}
+                </div>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="col-span-2">
+                <Label className="text-xs text-zinc-400">Description</Label>
+                <Input
+                  value={form.title}
+                  onChange={set("title")}
+                  placeholder="e.g. Salary, Rent…"
+                  className="bg-zinc-800 border-zinc-700 text-white text-sm mt-1"
+                  required
+                />
+              </div>
+            </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label className="text-xs text-zinc-400">Date</Label>
@@ -87,38 +146,6 @@ function TxModal({
                   onChange={set("date")}
                   className="bg-zinc-800 border-zinc-700 text-white text-sm mt-1"
                   required
-                />
-              </div>
-              <div>
-                <Label className="text-xs text-zinc-400">Category</Label>
-                <select
-                  value={form.category}
-                  onChange={set("category")}
-                  className="w-full mt-1 bg-zinc-800 border border-zinc-700 text-white text-sm rounded-md px-3 py-2"
-                >
-                  <option value="Income">Income</option>
-                  <option value="Expense">Expense</option>
-                </select>
-              </div>
-            </div>
-            <div>
-              <Label className="text-xs text-zinc-400">Description</Label>
-              <Input
-                value={form.title}
-                onChange={set("title")}
-                placeholder="e.g. Salary, Rent…"
-                className="bg-zinc-800 border-zinc-700 text-white text-sm mt-1"
-                required
-              />
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <Label className="text-xs text-zinc-400">Tag</Label>
-                <Input
-                  value={form.tag}
-                  onChange={set("tag")}
-                  placeholder="e.g. salary, food"
-                  className="bg-zinc-800 border-zinc-700 text-white text-sm mt-1"
                 />
               </div>
               <div>
