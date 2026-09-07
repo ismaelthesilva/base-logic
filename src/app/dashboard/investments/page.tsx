@@ -336,8 +336,8 @@ export default function InvestmentsPage() {
                                   score >= 3
                                     ? "text-emerald-400"
                                     : score <= 1
-                                      ? "text-red-400"
-                                      : "text-amber-400"
+                                    ? "text-red-400"
+                                    : "text-amber-400"
                                 }
                               >
                                 {score}/4

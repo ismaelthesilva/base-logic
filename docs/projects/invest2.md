@@ -8,15 +8,15 @@ This document tracks every improvement, bug fix, and feature derived from the fu
 
 ## Audit Summary
 
-| Metric | Value |
-|---|---|
-| Overall health score | 78 / 100 |
-| Tests passing | 43 / 43 |
-| TypeScript errors | 0 |
-| Coverage (covered files) | 100% |
-| Confirmed bugs | 2 |
-| Warnings | 8 |
-| Improvement opportunities | 9 |
+| Metric                    | Value    |
+| ------------------------- | -------- |
+| Overall health score      | 78 / 100 |
+| Tests passing             | 43 / 43  |
+| TypeScript errors         | 0        |
+| Coverage (covered files)  | 100%     |
+| Confirmed bugs            | 2        |
+| Warnings                  | 8        |
+| Improvement opportunities | 9        |
 
 ---
 
@@ -124,6 +124,7 @@ The investments API returns a `nextCursor` for cursor-based pagination, but the 
 `FinanceTransaction.userId` is `String?` (nullable) for migration compatibility. Any future code path that forgets the `userId` filter could expose another user's transaction. The risk is latent but real.
 
 **Fix:**
+
 1. Update `schema.prisma`: `userId String` (non-nullable), `user User @relation(...)` (non-nullable), `onDelete: Cascade`.
 2. Create a Prisma migration that first deletes any orphaned records (userId IS NULL), then adds the NOT NULL constraint.
 
@@ -141,6 +142,7 @@ The biggest missing feature for an investment app: users cannot track their actu
 **Implementation:**
 
 ### Schema — `Position` model
+
 ```prisma
 model Position {
   id           String   @id @default(cuid())
@@ -163,14 +165,17 @@ model Position {
 ```
 
 ### API — `/api/finance/positions`
+
 - `GET` — list positions for authenticated user
 - `POST` — create a position
 
 ### API — `/api/finance/positions/[id]`
+
 - `PATCH` — update quantity / avgCost / notes
 - `DELETE` — remove a position
 
 ### UI — `/dashboard/portfolio`
+
 - Holdings table: symbol, name, quantity, avg cost, currency
 - Total cost basis per position
 - Add / edit / delete modals (same pattern as transactions)
@@ -195,10 +200,10 @@ model Position {
 
 ## Remaining / Future Items (not in this sprint)
 
-| Item | Priority | Reason deferred |
-|---|---|---|
-| Upstash Redis rate limiting | Medium | Needs `@upstash/ratelimit` + `@upstash/redis` install and UPSTASH env vars |
-| Live price data (Alpha Vantage / Brapi) | High | Needs external API key and a cron/refresh strategy |
-| API route integration tests | Medium | Needs MSW or a test DB setup — separate sprint |
-| Richer Learn page | Low | Content work, low code value |
-| Clarify Shares vs Investments UX | Low | Navigation redesign — separate sprint |
+| Item                                    | Priority | Reason deferred                                                            |
+| --------------------------------------- | -------- | -------------------------------------------------------------------------- |
+| Upstash Redis rate limiting             | Medium   | Needs `@upstash/ratelimit` + `@upstash/redis` install and UPSTASH env vars |
+| Live price data (Alpha Vantage / Brapi) | High     | Needs external API key and a cron/refresh strategy                         |
+| API route integration tests             | Medium   | Needs MSW or a test DB setup — separate sprint                             |
+| Richer Learn page                       | Low      | Content work, low code value                                               |
+| Clarify Shares vs Investments UX        | Low      | Navigation redesign — separate sprint                                      |

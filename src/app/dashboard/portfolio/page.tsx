@@ -118,7 +118,9 @@ function PositionModal({
                 />
               </div>
               <div>
-                <Label className="text-xs text-zinc-400">Avg Cost / share</Label>
+                <Label className="text-xs text-zinc-400">
+                  Avg Cost / share
+                </Label>
                 <Input
                   type="number"
                   step="0.01"
@@ -205,7 +207,9 @@ export default function PortfolioPage() {
       setPositions(Array.isArray(data?.positions) ? data.positions : []);
     } catch (err) {
       console.error("Failed to load positions", err);
-      setFetchError(err instanceof Error ? err.message : "Failed to load positions");
+      setFetchError(
+        err instanceof Error ? err.message : "Failed to load positions"
+      );
     } finally {
       setLoading(false);
     }
@@ -298,13 +302,17 @@ export default function PortfolioPage() {
           <Card className="bg-zinc-900 border-zinc-800">
             <CardContent className="py-4">
               <p className="text-xs text-zinc-400 mb-1">Positions</p>
-              <p className="text-lg font-semibold text-white">{positions.length}</p>
+              <p className="text-lg font-semibold text-white">
+                {positions.length}
+              </p>
             </CardContent>
           </Card>
           <Card className="bg-zinc-900 border-zinc-800">
             <CardContent className="py-4">
               <p className="text-xs text-zinc-400 mb-1">Unique Symbols</p>
-              <p className="text-lg font-semibold text-white">{uniqueSymbols}</p>
+              <p className="text-lg font-semibold text-white">
+                {uniqueSymbols}
+              </p>
             </CardContent>
           </Card>
         </div>
@@ -389,7 +397,10 @@ export default function PortfolioPage() {
                         {pos.quantity.toLocaleString()}
                       </td>
                       <td className="px-4 py-3 text-right text-zinc-300 tabular-nums">
-                        {formatCurrency(pos.avgCost, pos.currency as "USD" | "BRL")}
+                        {formatCurrency(
+                          pos.avgCost,
+                          pos.currency as "USD" | "BRL"
+                        )}
                       </td>
                       <td className="px-4 py-3 text-right font-medium text-white tabular-nums">
                         {formatCurrency(
@@ -403,11 +414,14 @@ export default function PortfolioPage() {
                         </Badge>
                       </td>
                       <td className="px-4 py-3 text-zinc-400 text-xs tabular-nums">
-                        {new Date(pos.purchaseDate).toLocaleDateString("en-US", {
-                          year: "numeric",
-                          month: "short",
-                          day: "numeric",
-                        })}
+                        {new Date(pos.purchaseDate).toLocaleDateString(
+                          "en-US",
+                          {
+                            year: "numeric",
+                            month: "short",
+                            day: "numeric",
+                          }
+                        )}
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-1 justify-end">
