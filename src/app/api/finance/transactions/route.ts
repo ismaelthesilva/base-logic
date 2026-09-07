@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAuth, unauthorized } from "@/lib/api-auth";
+import { categoryFromTag } from "@/lib/transaction-tags";
 
 const DEFAULT_LIMIT = 500;
 const MAX_BULK_ROWS = 2_000; // H4: cap bulk inserts
@@ -118,8 +119,8 @@ export async function POST(request: Request) {
           return {
             userId: auth.userId, // C2: always attach to the authenticated user
             date: parseDate(row.date, `row[${i}].date`),
-            category: row.category || (amt >= 0 ? "Income" : "Expense"),
             tag: clamp(row.tag || "Other", 80),
+            category: row.category || categoryFromTag(row.tag || "Other"),
             title: clamp(row.title || "", 200),
             currency: clamp(row.currency || "USD", 3).toUpperCase(),
             amount: amt,
@@ -174,8 +175,8 @@ export async function POST(request: Request) {
       data: {
         userId: auth.userId, // C2
         date: parseDate(row.date, "date"),
-        category: String(row.category || (amt >= 0 ? "Income" : "Expense")),
         tag: clamp(String(row.tag || "Other"), 80),
+        category: String(row.category || categoryFromTag(String(row.tag || "Other"))),
         title: clamp(String(row.title), 200),
         currency: clamp(String(row.currency || "USD"), 3).toUpperCase(),
         amount: amt,
