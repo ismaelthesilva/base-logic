@@ -27,13 +27,14 @@ This document tracks every improvement, bug fix, and feature derived from the fu
 
 `ProtectedRoute` was converted to a pass-through wrapper with a comment that says "Authentication is enforced at the edge by `src/middleware.ts`". But the file never existed. An unauthenticated user can load dashboard HTML and see the layout skeleton — APIs return 401, but the redirect never fires.
 
-**Fix:** Create `src/middleware.ts` that:
-- Matches `/dashboard/:path*` routes
-- Reads the `__session` HttpOnly cookie
-- Verifies the JWT with `jose` using the same `JWT_SECRET`
-- Redirects to `/auth/login?redirectTo=<original-path>` on failure
+**Fix:** `src/proxy.ts` was already in place with the correct Next.js 16 convention
+(`export async function proxy`, `config.match`). A conflicting `middleware.ts` was
+added and then removed. The existing `proxy.ts` also clears the stale `__session`
+cookie when the token is invalid/expired.
 
-**Commit:** `fix(auth): add missing middleware.ts for edge route protection`
+**Note:** Next.js 16 renamed `middleware.ts` → `proxy.ts` and `config.matcher` → `config.match`.
+
+**Commits:** `fix(auth): add missing middleware.ts` → `fix(auth): remove middleware.ts — Next.js 16 uses proxy.ts`
 
 ---
 
