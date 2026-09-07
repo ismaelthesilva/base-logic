@@ -54,13 +54,18 @@ const typeOptions = [
 export default function InvestmentsPage() {
   const [items, setItems] = useState<Asset[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [country, setCountry] = useState("");
   const [type, setType] = useState("");
   const [risk, setRisk] = useState("");
   const [query, setQuery] = useState("");
 
-  const fetchAssets = async () => {
-    setLoading(true);
+  const fetchAssets = async (cursor?: string) => {
+    const isFirstPage = !cursor;
+    if (isFirstPage) setLoading(true);
+    else setLoadingMore(true);
+
     try {
       const params = new URLSearchParams();
       if (country) params.set("country", country);
@@ -68,20 +73,27 @@ export default function InvestmentsPage() {
       if (risk) params.set("riskLevel", risk);
       if (query) params.set("q", query);
       params.set("limit", "100");
+      if (cursor) params.set("cursor", cursor);
 
       const res = await fetch(`/api/investments/assets?${params.toString()}`);
       const data: AssetResponse = await res.json();
-      setItems(data.items || []);
+      const newItems = data.items || [];
+
+      setItems((prev) => (isFirstPage ? newItems : [...prev, ...newItems]));
+      setNextCursor(data.nextCursor ?? null);
     } catch (error) {
       console.error("Failed to load assets", error);
-      setItems([]);
+      if (isFirstPage) setItems([]);
     } finally {
-      setLoading(false);
+      if (isFirstPage) setLoading(false);
+      else setLoadingMore(false);
     }
   };
 
   useEffect(() => {
+    setNextCursor(null);
     fetchAssets();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [country, type, risk]);
 
   const filtered = useMemo(() => {
@@ -310,6 +322,20 @@ export default function InvestmentsPage() {
                       })}
                     </tbody>
                   </table>
+                </div>
+              )}
+              {/* Load More — shows when the API returned a nextCursor */}
+              {!loading && nextCursor && (
+                <div className="flex justify-center pt-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => fetchAssets(nextCursor)}
+                    disabled={loadingMore}
+                    className="border-zinc-700 text-zinc-300 hover:bg-zinc-800"
+                  >
+                    {loadingMore ? "Loading…" : "Load more"}
+                  </Button>
                 </div>
               )}
             </CardContent>
