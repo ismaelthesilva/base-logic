@@ -222,7 +222,33 @@ export default function InvestmentsPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               {loading && (
-                <div className="text-zinc-500">Loading...</div>
+                <div className="space-y-2 animate-pulse">
+                  {/* Table header shimmer */}
+                  <div className="flex gap-4 pb-2 border-b border-zinc-800">
+                    {[80, 160, 70, 70, 60, 70, 80, 50].map((w, i) => (
+                      <div
+                        key={i}
+                        className="h-3 rounded bg-zinc-800"
+                        style={{ width: w }}
+                      />
+                    ))}
+                  </div>
+                  {/* Row shimmers */}
+                  {Array.from({ length: 8 }).map((_, i) => (
+                    <div
+                      key={i}
+                      className="flex gap-4 py-3 border-b border-zinc-800/40"
+                    >
+                      {[80, 160, 70, 70, 60, 70, 80, 50].map((w, j) => (
+                        <div
+                          key={j}
+                          className="h-3 rounded bg-zinc-800"
+                          style={{ width: w, opacity: 1 - i * 0.08 }}
+                        />
+                      ))}
+                    </div>
+                  ))}
+                </div>
               )}
               {!loading && filtered.length === 0 && (
                 <div className="text-zinc-500">No assets found.</div>

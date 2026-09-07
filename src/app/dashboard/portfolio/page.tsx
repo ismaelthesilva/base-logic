@@ -325,14 +325,21 @@ export default function PortfolioPage() {
               </thead>
               <tbody>
                 {loading ? (
-                  <tr>
-                    <td
-                      colSpan={8}
-                      className="px-4 py-8 text-center text-zinc-500"
+                  Array.from({ length: 5 }).map((_, i) => (
+                    <tr
+                      key={i}
+                      className="border-b border-zinc-800/60 animate-pulse"
                     >
-                      Loading…
-                    </td>
-                  </tr>
+                      {[14, 32, 12, 16, 16, 10, 20, 8].map((w, j) => (
+                        <td key={j} className="px-4 py-3">
+                          <div
+                            className="h-3 rounded bg-zinc-800"
+                            style={{ width: `${w * 4}px` }}
+                          />
+                        </td>
+                      ))}
+                    </tr>
+                  ))
                 ) : positions.length === 0 ? (
                   <tr>
                     <td
