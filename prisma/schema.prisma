@@ -125,11 +125,12 @@ model Share {
 
 model FinanceTransaction {
   id        String   @id @default(cuid())
-  // userId is required. Any pre-auth records without a userId must be
-  // cleaned up (or re-assigned) before applying this migration.
-  // Migration: prisma/migrations/…_require_user_id_on_finance_transaction
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Nullable for migration compatibility with pre-auth records (721 rows exist).
+  // New records always include userId (enforced at the application layer).
+  // Making this non-nullable requires a data migration first — see the
+  // migration SQL file for the safe path.
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
   date      DateTime
   category  String   @default("Expense")
   tag       String

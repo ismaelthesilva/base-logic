@@ -103,18 +103,21 @@ export default function OverviewPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    Promise.all([
+    // Promise.allSettled ensures one failing API doesn't blank all data.
+    Promise.allSettled([
       fetch("/api/finance/transactions/stats?months=12").then((r) => r.json()),
       fetch("/api/finance/transactions?limit=10").then((r) => r.json()),
       fetch("/api/finance/shares").then((r) => r.json()),
-    ])
-      .then(([s, txs, shares]) => {
-        setStats(s);
-        setRecentTx(Array.isArray(txs?.items) ? txs.items.slice(0, 10) : []);
-        setShareCount(Array.isArray(shares) ? shares.length : 0);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
+    ]).then(([s, txs, shares]) => {
+      if (s.status === "fulfilled") setStats(s.value);
+      if (txs.status === "fulfilled")
+        setRecentTx(
+          Array.isArray(txs.value?.items) ? txs.value.items.slice(0, 10) : []
+        );
+      if (shares.status === "fulfilled")
+        setShareCount(Array.isArray(shares.value) ? shares.value.length : 0);
+      setLoading(false);
+    });
   }, []);
 
   const totalIncome = stats?.monthly?.reduce((sum, m) => sum + m.income, 0) ?? 0;
