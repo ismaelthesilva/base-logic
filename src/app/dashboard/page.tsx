@@ -35,6 +35,10 @@ type StatsData = {
   currentMonthIncome: number;
   currentMonthExpense: number;
   currentMonthNet: number;
+  allTimeIncome: number;
+  allTimeExpense: number;
+  allTimeNet: number;
+  lastMonthWithData: MonthlyPoint | null;
 };
 
 type Transaction = {
@@ -80,12 +84,16 @@ function KpiCard({
 
 // ─── Custom chart tooltip ──────────────────────────────────────────────────────
 
-function ChartTooltip({ active, payload, label }: any) {
+function ChartTooltip({ active, payload, label }: {
+  active?: boolean;
+  payload?: Array<{ name: string; value: number; color: string }>;
+  label?: string;
+}) {
   if (!active || !payload?.length) return null;
   return (
     <div className="bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-xs space-y-1">
       <p className="text-zinc-300 font-medium">{label}</p>
-      {payload.map((p: any) => (
+      {payload.map((p) => (
         <p key={p.name} style={{ color: p.color }}>
           {p.name}: {formatCurrency(p.value)}
         </p>
@@ -103,9 +111,9 @@ export default function OverviewPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Promise.allSettled ensures one failing API doesn't blank all data.
+    // No months param → returns ALL historical data so the chart is never empty
     Promise.allSettled([
-      fetch("/api/finance/transactions/stats?months=12").then((r) => r.json()),
+      fetch("/api/finance/transactions/stats").then((r) => r.json()),
       fetch("/api/finance/transactions?limit=10").then((r) => r.json()),
       fetch("/api/finance/shares").then((r) => r.json()),
     ]).then(([s, txs, shares]) => {
@@ -120,19 +128,27 @@ export default function OverviewPage() {
     });
   }, []);
 
-  const totalIncome = stats?.monthly?.reduce((sum, m) => sum + m.income, 0) ?? 0;
-  const totalExpense =
-    stats?.monthly?.reduce((sum, m) => sum + m.expense, 0) ?? 0;
+  // Bar chart: show last 24 months that have data (or all if fewer)
+  const chartData = (stats?.monthly ?? [])
+    .slice(-24)
+    .map((m) => ({ ...m, month: m.month.slice(5) }));
 
+  // Pie uses all-time totals — not just the visible bar chart window
   const pieData = [
-    { name: "Income", value: totalIncome, color: "#10b981" },
-    { name: "Expenses", value: totalExpense, color: "#ef4444" },
+    { name: "Income", value: stats?.allTimeIncome ?? 0, color: "#10b981" },
+    { name: "Expenses", value: stats?.allTimeExpense ?? 0, color: "#ef4444" },
   ].filter((d) => d.value > 0);
 
-  const chartData = (stats?.monthly ?? []).map((m) => ({
-    ...m,
-    month: m.month.slice(5),
-  }));
+  // Label for the last period that has data
+  const lastPeriodLabel = stats?.lastMonthWithData
+    ? (() => {
+        const [y, m] = stats.lastMonthWithData.month.split("-");
+        return new Date(Number(y), Number(m) - 1).toLocaleString("en-US", {
+          month: "long",
+          year: "numeric",
+        });
+      })()
+    : null;
 
   const currentMonth = new Date().toLocaleString("en-US", {
     month: "long",
@@ -147,33 +163,31 @@ export default function OverviewPage() {
         <p className="text-sm text-zinc-400 mt-1">{currentMonth}</p>
       </div>
 
-      {/* KPI cards */}
+      {/* KPI cards — all-time totals so data always shows */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <KpiCard
-          label="Income (this month)"
-          value={loading ? "…" : formatCurrency(stats?.currentMonthIncome ?? 0)}
+          label="All-time Income"
+          value={loading ? "…" : formatCurrency(stats?.allTimeIncome ?? 0)}
           icon={<TrendingUp className="h-4 w-4 text-emerald-400" />}
           color="bg-emerald-900/40"
-          sub="Current month"
+          sub={lastPeriodLabel ? `Up to ${lastPeriodLabel}` : "Total"}
         />
         <KpiCard
-          label="Expenses (this month)"
-          value={
-            loading ? "…" : formatCurrency(stats?.currentMonthExpense ?? 0)
-          }
+          label="All-time Expenses"
+          value={loading ? "…" : formatCurrency(stats?.allTimeExpense ?? 0)}
           icon={<TrendingDown className="h-4 w-4 text-red-400" />}
           color="bg-red-900/40"
-          sub="Current month"
+          sub={lastPeriodLabel ? `Up to ${lastPeriodLabel}` : "Total"}
         />
         <KpiCard
           label="Net Balance"
-          value={loading ? "…" : formatCurrency(stats?.currentMonthNet ?? 0)}
+          value={loading ? "…" : formatCurrency(stats?.allTimeNet ?? 0)}
           icon={<DollarSign className="h-4 w-4 text-blue-400" />}
           color="bg-blue-900/40"
           sub={
-            (stats?.currentMonthNet ?? 0) >= 0
-              ? "Positive cash flow"
-              : "Negative cash flow"
+            (stats?.allTimeNet ?? 0) >= 0
+              ? "Positive all-time"
+              : "Negative all-time"
           }
         />
         <KpiCard
@@ -191,13 +205,17 @@ export default function OverviewPage() {
         <Card className="bg-zinc-900 border-zinc-800 lg:col-span-2">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-zinc-300">
-              Income vs Expenses — Last 12 Months
+              Income vs Expenses — Monthly history
             </CardTitle>
           </CardHeader>
           <CardContent>
             {loading ? (
               <div className="h-48 flex items-center justify-center text-zinc-500 text-sm">
                 Loading…
+              </div>
+            ) : chartData.length === 0 ? (
+              <div className="h-48 flex items-center justify-center text-zinc-500 text-sm">
+                No transaction data yet.
               </div>
             ) : (
               <ResponsiveContainer width="100%" height={200}>
@@ -238,7 +256,7 @@ export default function OverviewPage() {
           </CardContent>
         </Card>
 
-        {/* Pie chart */}
+        {/* Pie chart — all-time split */}
         <Card className="bg-zinc-900 border-zinc-800">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-zinc-300">
@@ -345,6 +363,7 @@ export default function OverviewPage() {
                       {new Date(tx.date).toLocaleDateString("en-US", {
                         month: "short",
                         day: "numeric",
+                        year: "numeric",
                       })}
                     </span>
                     <span

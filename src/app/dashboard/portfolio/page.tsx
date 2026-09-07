@@ -389,12 +389,12 @@ export default function PortfolioPage() {
                         {pos.quantity.toLocaleString()}
                       </td>
                       <td className="px-4 py-3 text-right text-zinc-300 tabular-nums">
-                        {formatCurrency(pos.avgCost, pos.currency)}
+                        {formatCurrency(pos.avgCost, pos.currency as "USD" | "BRL")}
                       </td>
                       <td className="px-4 py-3 text-right font-medium text-white tabular-nums">
                         {formatCurrency(
                           pos.quantity * pos.avgCost,
-                          pos.currency
+                          pos.currency as "USD" | "BRL"
                         )}
                       </td>
                       <td className="px-4 py-3">
