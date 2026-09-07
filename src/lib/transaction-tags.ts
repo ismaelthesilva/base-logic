@@ -15,7 +15,6 @@
 export const INCOME_TAGS = [
   "Work",
   "Refund",
-  "Rent",
   "Investment",
   "Transfer",
 ] as const;
@@ -27,6 +26,7 @@ export const EXPENSE_TAGS = [
   "Tax",
   "Internet",
   "House",
+  "Rent",
   "Car",
   "Health",
   "Fuel",
