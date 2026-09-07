@@ -331,6 +331,8 @@ export default function TransactionsPage() {
   const [filterTag, setFilterTag] = useState("");
   const [filterCurrency, setFilterCurrency] = useState("All");
   const [filterMonth, setFilterMonth] = useState("");
+  // Free-text search (client-side on already-fetched data)
+  const [search, setSearch] = useState("");
 
   const fetchTxs = useCallback(async () => {
     setLoading(true);
@@ -349,6 +351,17 @@ export default function TransactionsPage() {
   useEffect(() => {
     fetchTxs();
   }, [fetchTxs]);
+
+  // Client-side text search — runs on the already-fetched window of transactions
+  const displayedTxs = React.useMemo(() => {
+    if (!search.trim()) return transactions;
+    const q = search.trim().toLowerCase();
+    return transactions.filter(
+      (tx) =>
+        tx.title.toLowerCase().includes(q) ||
+        (tx.tag && tx.tag.toLowerCase().includes(q))
+    );
+  }, [transactions, search]);
 
   const handleAdd = async (data: Omit<Transaction, "id">) => {
     await fetch("/api/finance/transactions", {
@@ -476,10 +489,20 @@ export default function TransactionsPage() {
                 className="bg-zinc-800 border-zinc-700 text-white text-sm py-1.5 h-auto"
               />
             </div>
+            <div className="flex flex-col gap-1">
+              <label className="text-xs text-zinc-400">Search</label>
+              <Input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Description or tag…"
+                className="bg-zinc-800 border-zinc-700 text-white text-sm py-1.5 h-auto min-w-44 placeholder:text-zinc-500"
+              />
+            </div>
             {(filterCategory !== "All" ||
               filterTag ||
               filterCurrency !== "All" ||
-              filterMonth) && (
+              filterMonth ||
+              search) && (
               <div className="flex flex-col gap-1">
                 <label className="text-xs text-transparent">Reset</label>
                 <Button
@@ -488,6 +511,7 @@ export default function TransactionsPage() {
                     setFilterTag("");
                     setFilterCurrency("All");
                     setFilterMonth("");
+                    setSearch("");
                   }}
                   variant="ghost"
                   size="sm"
@@ -539,17 +563,19 @@ export default function TransactionsPage() {
                       Loading…
                     </td>
                   </tr>
-                ) : transactions.length === 0 ? (
+                ) : displayedTxs.length === 0 ? (
                   <tr>
                     <td
                       colSpan={7}
                       className="px-4 py-8 text-center text-zinc-500"
                     >
-                      No transactions found.
+                      {search
+                        ? `No transactions match "${search}".`
+                        : "No transactions found."}
                     </td>
                   </tr>
                 ) : (
-                  transactions.map((tx) => (
+                  displayedTxs.map((tx) => (
                     <tr
                       key={tx.id}
                       className="border-b border-zinc-800/60 hover:bg-zinc-800/30 transition-colors"
