@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { use, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import ProtectedRoute from "@/components/ProtectedRoute";
@@ -46,8 +46,10 @@ type AssetResponse = {
 export default function AssetDetailPage({
   params,
 }: {
-  params: { symbol: string };
+  params: Promise<{ symbol: string }>;
 }) {
+  // Next.js 15+: params are a Promise for both server and client components
+  const { symbol } = use(params);
   const searchParams = useSearchParams();
   const country = searchParams.get("country") || "USA";
 
@@ -58,7 +60,7 @@ export default function AssetDetailPage({
     const load = async () => {
       try {
         const res = await fetch(
-          `/api/investments/assets/${params.symbol}?country=${country}`
+          `/api/investments/assets/${symbol}?country=${country}`
         );
         const data: AssetResponse = await res.json();
         setAsset(data.asset || null);
@@ -70,7 +72,7 @@ export default function AssetDetailPage({
     };
 
     load();
-  }, [params.symbol, country]);
+  }, [symbol, country]);
 
   const latest = useMemo(() => {
     if (!asset?.fundamentals?.length) return null;
@@ -119,7 +121,7 @@ export default function AssetDetailPage({
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-3xl font-bold">
-                {asset?.symbol || params.symbol}
+                {asset?.symbol || symbol}
               </h1>
               <p className="text-muted-foreground">{asset?.name}</p>
             </div>
