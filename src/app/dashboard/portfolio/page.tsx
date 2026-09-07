@@ -184,17 +184,28 @@ function PositionModal({
 export default function PortfolioPage() {
   const [positions, setPositions] = useState<Position[]>([]);
   const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState<string | null>(null);
   const [showAdd, setShowAdd] = useState(false);
   const [editPos, setEditPos] = useState<Position | null>(null);
 
   const fetchPositions = useCallback(async () => {
     setLoading(true);
+    setFetchError(null);
     try {
       const res = await fetch("/api/finance/positions");
+      if (!res.ok) {
+        const text = await res.text();
+        let msg = `API error ${res.status}`;
+        try {
+          msg = JSON.parse(text)?.error ?? msg;
+        } catch {}
+        throw new Error(msg);
+      }
       const data = await res.json();
       setPositions(Array.isArray(data?.positions) ? data.positions : []);
     } catch (err) {
       console.error("Failed to load positions", err);
+      setFetchError(err instanceof Error ? err.message : "Failed to load positions");
     } finally {
       setLoading(false);
     }
@@ -265,6 +276,13 @@ export default function PortfolioPage() {
           Add Position
         </Button>
       </div>
+
+      {/* Error banner */}
+      {fetchError && (
+        <div className="rounded-md bg-red-900/30 border border-red-700 px-4 py-3 text-sm text-red-400">
+          {fetchError}
+        </div>
+      )}
 
       {/* Summary KPIs */}
       {positions.length > 0 && (
