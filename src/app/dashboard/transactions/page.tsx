@@ -555,14 +555,41 @@ export default function TransactionsPage() {
               </thead>
               <tbody>
                 {loading ? (
-                  <tr>
-                    <td
-                      colSpan={7}
-                      className="px-4 py-8 text-center text-zinc-500"
+                  // Skeleton shimmer rows
+                  Array.from({ length: 8 }).map((_, i) => (
+                    <tr
+                      key={i}
+                      className="border-b border-zinc-800/60 animate-pulse"
                     >
-                      Loading…
-                    </td>
-                  </tr>
+                      <td className="px-4 py-3">
+                        <div className="h-3 w-20 rounded bg-zinc-800" />
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="h-5 w-14 rounded-full bg-zinc-800" />
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="h-3 w-16 rounded bg-zinc-800" />
+                      </td>
+                      <td className="px-4 py-3">
+                        <div
+                          className="h-3 rounded bg-zinc-800"
+                          style={{ width: `${60 + (i % 3) * 30}px` }}
+                        />
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="h-3 w-10 rounded bg-zinc-800" />
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="h-3 w-20 rounded bg-zinc-800 ml-auto" />
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex gap-1 justify-end">
+                          <div className="h-4 w-4 rounded bg-zinc-800" />
+                          <div className="h-4 w-4 rounded bg-zinc-800" />
+                        </div>
+                      </td>
+                    </tr>
+                  ))
                 ) : displayedTxs.length === 0 ? (
                   <tr>
                     <td
