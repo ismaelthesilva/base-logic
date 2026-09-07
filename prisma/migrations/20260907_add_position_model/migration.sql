@@ -1,6 +1,7 @@
 -- Migration: add Position model for portfolio tracking
+-- Applied via: npx prisma db push (safe — new table, no existing data)
 
-CREATE TABLE "Position" (
+CREATE TABLE IF NOT EXISTS "Position" (
   "id"           TEXT         NOT NULL PRIMARY KEY DEFAULT gen_random_uuid()::text,
   "userId"       TEXT         NOT NULL,
   "symbol"       TEXT         NOT NULL,
@@ -19,5 +20,5 @@ CREATE TABLE "Position" (
     ON DELETE CASCADE
 );
 
-CREATE INDEX "Position_userId_idx" ON "Position"("userId");
-CREATE INDEX "Position_symbol_idx" ON "Position"("symbol");
+CREATE INDEX IF NOT EXISTS "Position_userId_idx" ON "Position"("userId");
+CREATE INDEX IF NOT EXISTS "Position_symbol_idx" ON "Position"("symbol");
