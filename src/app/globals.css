@@ -71,6 +71,33 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* Base Logic Labs site tokens (home, portfolio, navbar) */
+:root {
+  --bl-paper: #ffffff;
+  --bl-surface: #f5f6f8;
+  --bl-ink: #0b1220;
+  --bl-muted: #4b5565;
+  --bl-line: rgb(11 18 32 / 0.12);
+  --bl-line-strong: rgb(11 18 32 / 0.24);
+  --bl-accent: #4338ca;
+  --bl-band: #0b1220;
+  --bl-band-ink: #f4f6fa;
+  --bl-band-muted: #9aa4b5;
+}
+
+.dark {
+  --bl-paper: #0a0f1a;
+  --bl-surface: #111827;
+  --bl-ink: #eceff4;
+  --bl-muted: #9aa4b5;
+  --bl-line: rgb(236 239 244 / 0.14);
+  --bl-line-strong: rgb(236 239 244 / 0.28);
+  --bl-accent: #9c9ff5;
+  --bl-band: #111a2e;
+  --bl-band-ink: #f4f6fa;
+  --bl-band-muted: #9aa4b5;
+}
+
 @layer base {
   * {
     border-color: #e5e7eb; /* Tailwind's border-gray-200 */

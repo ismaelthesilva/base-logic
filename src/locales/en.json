@@ -17,7 +17,8 @@
       "leadership": "20+ Years Leadership Experience",
       "champion": "2x World BJJ Champion",
       "global": "Auckland, NZ · US Remote Available"
-    }
+    },
+    "imageAlt": "Base Logic Labs featured projects: BJJ Champ, JFit, Fructus and Veni Bible Study"
   },
   "services": {
     "badge": "Core Services",
@@ -256,21 +257,78 @@
     }
   },
   "portfolio": {
-    "badge": "Success Stories",
-    "title": "Work That Delivers",
-    "titleHighlight": "Results",
-    "subtitle": "Real projects solving real business problems",
-    "description": "From SaaS platforms to e-commerce solutions - products built to scale",
-    "tabs": {
-      "all": "All Projects",
-      "software": "Software & SaaS",
-      "growth": "Growth & Strategy"
-    },
-    "cta": {
-      "title": "Ready to Be Our Next Success Story?",
-      "description": "Join our portfolio of successful businesses that have transformed their results.",
-      "button": "Start Your Project"
-    }
+    "title": "Work That Delivers Results",
+    "intro": "Four products shipped under Base Logic Labs, and the growth work behind them.",
+    "does": "What it does",
+    "builtWith": "Built with",
+    "details": [
+      {
+        "highlights": [
+          "Weekly mat schedule and workout streaks",
+          "Exercise library with motion demos",
+          "Strength and recovery plans for the mat",
+          "Technique videos and a personalized game plan"
+        ],
+        "stack": ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Stripe"]
+      },
+      {
+        "highlights": [
+          "Guided workouts with set-by-set logging",
+          "Linear progression that adds load automatically",
+          "Recovery prompts based on what you trained",
+          "Monthly challenges and body-weight tracking",
+          "Coach and client management"
+        ],
+        "stack": ["Next.js", "TypeScript", "PostgreSQL", "Stripe"]
+      },
+      {
+        "highlights": [
+          "Multi-currency budgeting and net worth",
+          "Asset allocation and a holdings treemap",
+          "Real-return tracking over time",
+          "11 languages, including right-to-left Arabic",
+          "Open source (AGPL-3.0), with your data kept local"
+        ],
+        "stack": []
+      },
+      {
+        "highlights": [
+          "Bible reader with reading plans",
+          "Guided study plans and courses",
+          "Library of books, music and sermons",
+          "Daily verse and progress tracking"
+        ],
+        "stack": []
+      }
+    ],
+    "moreTitle": "More work",
+    "moreIntro": "Commerce, publishing and funnels built around the same product thinking.",
+    "more": [
+      {
+        "name": "Soute Doces E-commerce",
+        "category": "E-commerce platform",
+        "description": "High-performance store optimized for low-bandwidth environments, with 90+ Lighthouse scores and inventory management.",
+        "result": "180% increase in sales, 60% faster order processing",
+        "url": "https://soutedoces.com",
+        "cta": "Visit soutedoces.com"
+      },
+      {
+        "name": "Book Series & Projects",
+        "category": "Editorial product launch",
+        "description": "Go-to-market strategy for a book trilogy on Amazon KDP: SEO, cover strategy and multi-platform launch coordination.",
+        "result": "3-book series launched with optimized Amazon rankings",
+        "url": "https://www.amazon.com/stores/author/B082KDLF1H",
+        "cta": "View on Amazon"
+      },
+      {
+        "name": "High-Conversion Funnels",
+        "category": "VSL and landing page architecture",
+        "description": "Psychology-driven VSL and landing page system: story-driven sales, objection handling and CAC reduction.",
+        "result": "12.5% conversion rate, $65K+ revenue",
+        "url": "https://bjjchamp.net/bjjmentoria",
+        "cta": "View campaign"
+      }
+    ]
   },
   "investments": {
     "title": "Investment Dashboard",
@@ -290,9 +348,42 @@
   "home": {
     "heroAlt": "Blaze Fitness website, built by Base Logic Labs",
     "work": {
-      "title": "Three clients,",
-      "titleHighlight": "three platforms.",
-      "viewAll": "See the full portfolio"
+      "title": "Four products,",
+      "titleHighlight": "one studio.",
+      "viewAll": "See the full portfolio",
+      "projects": [
+        {
+          "name": "BJJ Champ",
+          "tagline": "Train smarter. Compete longer.",
+          "description": "Strength, recovery and game plans for BJJ athletes: a weekly mat schedule, an exercise library with motion demos and technique videos, built around the method of 2× BJJ World Champion Ismael Silva.",
+          "tags": ["Vertical SaaS", "iOS · Android", "Subscriptions"],
+          "cta": "Visit bjjchamp.net"
+        },
+        {
+          "name": "JFit",
+          "tagline": "Your workouts. Your weights. Your data.",
+          "description": "The training app for lifters and their trainers. Guided workouts, smart progression and recovery-aware plans, with coach and client management built in.",
+          "tags": ["Fitness SaaS", "iOS · Android", "Coach + client"],
+          "cta": "Visit jackiesouto.com"
+        },
+        {
+          "name": "Fructus",
+          "tagline": "Beautiful, simple and private.",
+          "description": "A multi-currency investment tracker: budgeting, asset allocation and real-return tracking across web, iOS and Android. Open source, with your data kept in your hands.",
+          "tags": ["Fintech", "Web · iOS · Android", "Open source"],
+          "cta": "Explore Fructus"
+        },
+        {
+          "name": "Veni Bible Study",
+          "tagline": "Scripture, study and resources in one place.",
+          "description": "A Bible study app for modern disciples: reading plans, a library of books and sermons, and study tools in one calm interface. Available on iOS and Android.",
+          "tags": ["Faith + study", "iOS · Android", "Library + plans"],
+          "cta": ""
+        }
+      ],
+      "intro": "Apps I design, build and run: each one a vertical product with its own audience and its own brand.",
+      "platformLabel": "Platforms",
+      "more": "More about each project"
     },
     "about": {
       "title": "Engineering, backed by",
@@ -302,7 +393,57 @@
     },
     "stack": {
       "title": "The stack,",
-      "titleHighlight": "no surprises."
+      "titleHighlight": "no surprises.",
+      "items": [
+        {
+          "name": "Next.js",
+          "description": "Production-grade React framework for modern web apps"
+        },
+        {
+          "name": "TypeScript",
+          "description": "Type-safe code for enterprise reliability"
+        },
+        {
+          "name": "Node.js",
+          "description": "High-performance server-side JavaScript runtime"
+        },
+        {
+          "name": "PostgreSQL",
+          "description": "Enterprise database for scalable data architecture"
+        },
+        {
+          "name": "Prisma",
+          "description": "Type-safe ORM with a clean migration workflow"
+        },
+        {
+          "name": "Neon",
+          "description": "Serverless Postgres that scales to zero"
+        },
+        {
+          "name": "Tailwind CSS",
+          "description": "Utility-first CSS for rapid UI development"
+        },
+        {
+          "name": "Stripe",
+          "description": "Payment infrastructure for subscriptions and checkout"
+        },
+        {
+          "name": "Supabase",
+          "description": "Auth, storage and real-time on open-source Postgres"
+        },
+        {
+          "name": "Vercel",
+          "description": "Edge deployment for optimal performance"
+        },
+        {
+          "name": "Anthropic",
+          "description": "Claude API for intelligent product features"
+        },
+        {
+          "name": "GitHub",
+          "description": "Source control and CI for continuous deployment"
+        }
+      ]
     },
     "projectAlts": [
       "Jackie Souto Academy website",
