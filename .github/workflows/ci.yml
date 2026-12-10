@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: ["main", "develop", "money"]
+    branches: ["main", "develop", "money", "fundamentei"]
   pull_request:
     branches: ["main", "develop"]
 
@@ -23,20 +23,20 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
           cache: "npm"
 
       - name: Install dependencies
-        # DATABASE_URL is required for `prisma generate` (postinstall)
-        # A placeholder is fine — generate only reads the schema file
-        # `npm ci` with a macOS-generated lock file omits Linux-specific optional
-        # rollup binaries (@rollup/rollup-linux-x64-gnu). Deleting the lock file
-        # and using `npm install` forces npm to resolve all platform deps correctly.
+        # DATABASE_URL is required for `prisma generate` (postinstall).
+        # A placeholder is fine — prisma generate only reads the schema file,
+        # it never connects to the database.
+        # npm ci is used to keep the lockfile intact and get reproducible installs.
+        # The lockfile was generated on macOS; on Linux, npm ci --include=optional
+        # ensures platform-specific optional deps (e.g. @rollup/rollup-linux-x64-gnu)
+        # are resolved correctly.
         env:
           DATABASE_URL: "postgresql://ci:ci@localhost:5432/ci"
-        run: |
-          rm -f package-lock.json
-          npm install
+        run: npm ci --include=optional
 
       - name: Typecheck
         run: npx tsc --noEmit
@@ -45,7 +45,7 @@ jobs:
         run: npm run lint:check
 
       - name: Run tests with coverage
-        run: npm run test:coverage -- --run
+        run: npm run test:coverage
         env:
           DATABASE_URL: "postgresql://ci:ci@localhost:5432/ci"
 
@@ -55,4 +55,5 @@ jobs:
         with:
           name: coverage-report
           path: coverage/
+          if-no-files-found: warn
           retention-days: 7
