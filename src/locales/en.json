@@ -286,5 +286,29 @@
     }
   },
   "language": "Language",
-  "theme": "Theme"
+  "theme": "Theme",
+  "home": {
+    "heroAlt": "Blaze Fitness website, built by Base Logic Labs",
+    "work": {
+      "title": "Three clients,",
+      "titleHighlight": "three platforms.",
+      "viewAll": "See the full portfolio"
+    },
+    "about": {
+      "title": "Engineering, backed by",
+      "titleHighlight": "behavioural science.",
+      "cta": "Read the full story",
+      "alt": "Ismael Silva, founder of Base Logic Labs"
+    },
+    "stack": {
+      "title": "The stack,",
+      "titleHighlight": "no surprises."
+    },
+    "projectAlts": [
+      "Jackie Souto Academy website",
+      "BJJChamp platform home page",
+      "Soute Doces e-commerce home page"
+    ],
+    "visit": "Visit the work"
+  }
 }
