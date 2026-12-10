@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono, Manrope } from "next/font/google";
 import ClientWrapper from "../components/ClientWrapper";
 import "./globals.css";
 import type { Metadata } from "next";
@@ -86,8 +86,8 @@ export const metadata: Metadata = {
 
 export const viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f1ea" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1316" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0f1a" },
   ],
   colorScheme: "light dark",
 };
@@ -102,11 +102,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const instrumentSerif = Instrument_Serif({
+const manrope = Manrope({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  weight: ["600", "700", "800"],
 });
 
 export default function RootLayout({
@@ -136,7 +135,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased theme-transition bg-background text-foreground`}
+        className={`${geistSans.variable} ${geistMono.variable} ${manrope.variable} antialiased theme-transition bg-background text-foreground`}
       >
         <ClientWrapper>{children}</ClientWrapper>
       </body>

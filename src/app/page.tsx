@@ -1,70 +1,93 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Footer from "@/components/Footer";
 import { DeveloperFooter } from "@/components/FooterDev";
 import "./home.css";
 
-type Project = {
+type WorkProject = {
   name: string;
-  company: string;
-  text: string;
-  result: string;
+  tagline: string;
+  description: string;
+  tags: string[];
+  cta: string;
 };
 
-const projectImages = [
+type StackItem = { name: string; description: string };
+
+// Assets and routing live here; the copy lives in the locale files.
+const workMeta = [
+  { slug: "bjj-champ", image: "/bjjchamp/bjjchamp-social.webp" },
+  { slug: "jfit", image: "/jfit/jfit-social.webp" },
+  { slug: "fructus", image: "/fructus/fructus-social.webp" },
+  { slug: "veni", image: "/veni/veni-social.webp" },
+] as const;
+
+// `color` undefined = monochrome mark that follows the theme ink.
+const stackLogos: Record<string, { file: string; color?: string }> = {
+  "Next.js": { file: "nextdotjs" },
+  TypeScript: { file: "typescript", color: "#3178c6" },
+  "Node.js": { file: "nodedotjs", color: "#5fa04e" },
+  PostgreSQL: { file: "postgresql", color: "#4169e1" },
+  Prisma: { file: "prisma" },
+  Neon: { file: "neon", color: "#2fbf85" },
+  "Tailwind CSS": { file: "tailwindcss", color: "#06b6d4" },
+  Stripe: { file: "stripe", color: "#635bff" },
+  Supabase: { file: "supabase", color: "#3fcf8e" },
+  Vercel: { file: "vercel" },
+  Anthropic: { file: "anthropic" },
+  GitHub: { file: "github" },
+};
+
+const fallbackWork: WorkProject[] = [
   {
-    src: "/images/bjjchampHome.png",
-    w: 2740,
-    h: 1570,
+    name: "BJJ Champ",
+    tagline: "Train smarter. Compete longer.",
+    description:
+      "Strength, recovery and game plans for BJJ athletes, built around the method of 2× BJJ World Champion Ismael Silva.",
+    tags: ["Vertical SaaS", "iOS · Android"],
+    cta: "Visit bjjchamp.net",
   },
   {
-    src: "/images/jackieHome.png",
-    w: 1247,
-    h: 849,
+    name: "JFit",
+    tagline: "Your workouts. Your weights. Your data.",
+    description: "The training app for lifters and their trainers.",
+    tags: ["Fitness SaaS", "iOS · Android"],
+    cta: "Visit jackiesouto.com",
   },
   {
-    src: "/images/souteDocesHome.png",
-    w: 1780,
-    h: 1174,
+    name: "Fructus",
+    tagline: "Beautiful, simple and private.",
+    description: "A multi-currency investment tracker.",
+    tags: ["Fintech", "Web · iOS · Android"],
+    cta: "Explore Fructus",
+  },
+  {
+    name: "Veni Bible Study",
+    tagline: "Scripture, study and resources in one place.",
+    description: "A Bible study app for modern disciples.",
+    tags: ["Faith + study", "iOS · Android"],
+    cta: "",
   },
 ];
 
-// Fallbacks when a locale has no `testimonials.items` array.
-const fallbackProjects: Project[] = [
-  {
-    name: "BJJ Championship",
-    company: "World BJJ Championships",
-    text: "The BJJChamp platform now handles 10K+ monthly users with real-time data and complex role-based permissions. Outstanding product engineering.",
-    result: "10K+ Monthly Users",
-  },
-  {
-    name: "Jackie Souto",
-    company: "Jackie Souto Academy",
-    text: "Ismael built a complete SaaS platform for my academy with payment integration, course management, and user authentication. The technical execution was flawless.",
-    result: "300+ Active Students",
-  },
-  {
-    name: "Soute Doces",
-    company: "E-commerce Platform",
-    text: "The performance optimization for our e-commerce platform was incredible. 90+ Lighthouse scores and sales increased by 180%.",
-    result: "180% Sales Increase",
-  },
-];
-
-const stack = [
-  ["Next.js", "Production-grade React framework for modern web apps"],
-  ["TypeScript", "Type-safe code for enterprise reliability"],
-  ["PostgreSQL", "Enterprise database for scalable data architecture"],
-  ["Node.js", "High-performance server-side JavaScript runtime"],
-  ["Tailwind CSS", "Utility-first CSS for rapid UI development"],
-  ["Prisma + Neon", "Type-safe ORM with serverless Postgres"],
-  ["AI Integration", "OpenAI & Anthropic APIs for intelligent features"],
-  ["Vercel", "Edge deployment for optimal performance"],
+const fallbackStack: StackItem[] = [
+  { name: "Next.js", description: "Production-grade React framework" },
+  { name: "TypeScript", description: "Type-safe code for reliability" },
+  { name: "Node.js", description: "Server-side JavaScript runtime" },
+  { name: "PostgreSQL", description: "Enterprise database" },
+  { name: "Prisma", description: "Type-safe ORM" },
+  { name: "Neon", description: "Serverless Postgres" },
+  { name: "Tailwind CSS", description: "Utility-first CSS" },
+  { name: "Stripe", description: "Payment infrastructure" },
+  { name: "Supabase", description: "Auth, storage and real-time" },
+  { name: "Vercel", description: "Edge deployment" },
+  { name: "Anthropic", description: "Claude API for AI features" },
+  { name: "GitHub", description: "Source control and CI" },
 ];
 
 const serviceKeys = ["fullStack", "conversion", "speed"] as const;
@@ -90,7 +113,7 @@ const fallbackFeatures: Record<(typeof serviceKeys)[number], string[]> = {
   ],
 };
 
-/** Heading with the last word of the first part, or a second part, in italic accent. */
+/** Heading with an optional second part in the accent colour. */
 function Heading({ lead, accent }: { lead: string; accent?: string }) {
   return (
     <>
@@ -99,85 +122,18 @@ function Heading({ lead, accent }: { lead: string; accent?: string }) {
   );
 }
 
-/**
- * The page's one dealt moment: the founder statement takes ink word by word
- * as its section scrolls through the viewport. Everything reads fully inked
- * until JS runs, and under reduced motion.
- */
-function InkStatement({ text }: { text: string }) {
-  const ref = useRef<HTMLParagraphElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const words = Array.from(el.querySelectorAll<HTMLElement>(".w"));
-    let frame = 0;
-
-    const update = () => {
-      frame = 0;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      // 0 when the paragraph's top enters at 85% of the viewport, 1 when
-      // its bottom reaches 45%.
-      const start = vh * 0.85;
-      const end = vh * 0.45 - rect.height;
-      const p = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
-      const lit = Math.round(p * words.length);
-      words.forEach((w, i) => w.classList.toggle("on", i < lit));
-    };
-
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, [text]);
-
-  return (
-    <p ref={ref} className="bl-ink">
-      {text.split(" ").map((word, i) => (
-        <React.Fragment key={i}>
-          <span className="w on">{word}</span>{" "}
-        </React.Fragment>
-      ))}
-    </p>
-  );
-}
-
 export default function Home() {
   const { t } = useLanguage();
 
-  const translated = t("testimonials.items");
-  const projects: Project[] = Array.isArray(translated)
-    ? (translated as Project[])
-    : fallbackProjects;
-  // Order for the layout: the BJJChamp platform leads, so pick it by name.
-  const ordered = [
-    projects.find((p) => /bjj/i.test(p.name)),
-    projects.find((p) => /jackie/i.test(p.name)),
-    projects.find((p) => /soute doces|doces/i.test(p.name)),
-  ].map((p, i) => p ?? projects[i] ?? fallbackProjects[i]);
+  const translatedWork = t("home.work.projects");
+  const work: WorkProject[] = Array.isArray(translatedWork)
+    ? (translatedWork as WorkProject[])
+    : fallbackWork;
 
-  const altList = t("home.projectAlts");
-  const alts: string[] = Array.isArray(altList)
-    ? altList
-    : [
-        "BJJChamp platform home page",
-        "Jackie Souto Academy website",
-        "Soute Doces e-commerce home page",
-      ];
-  // projectAlts is written in the same order as the locale's testimonials
-  // (Jackie, BJJChamp, Soute Doces); remap to the layout order.
-  const altFor = [alts[1], alts[0], alts[2]];
+  const translatedStack = t("home.stack.items");
+  const stack: StackItem[] = Array.isArray(translatedStack)
+    ? (translatedStack as StackItem[])
+    : fallbackStack;
 
   const heroWords = String(t("hero.title")).split(" ");
   const heroLead = heroWords.slice(0, -1).join(" ");
@@ -188,12 +144,10 @@ export default function Home() {
     ? guarantees
     : ["Based in Auckland, NZ", "US clients welcome", "Free strategy call"];
 
-  const [feature, ...pair] = ordered;
-
   return (
     <div className="bl" suppressHydrationWarning>
       <main>
-        {/* Hero: alone on the first screen */}
+        {/* Hero: the title leads, the shipped products sit beside the pitch */}
         <section className="bl-hero">
           <div className="bl-wrap">
             <h1
@@ -202,9 +156,13 @@ export default function Home() {
             >
               {heroLead} <em>{heroAccent}</em>
             </h1>
+
             <div className="bl-hero-grid">
               <div className="bl-hero-copy">
-                <p className="bl-enter" style={{ ["--i" as string]: 1 }}>
+                <p
+                  className="bl-lede bl-enter"
+                  style={{ ["--i" as string]: 1 }}
+                >
                   {t("hero.description")}
                 </p>
                 <div
@@ -219,100 +177,87 @@ export default function Home() {
                     {t("hero.ctaSecondary")}
                   </Link>
                 </div>
-                <ul
-                  className="bl-facts bl-enter"
-                  style={{ ["--i" as string]: 3 }}
-                >
-                  <li>{t("hero.socialProof.leadership")}</li>
-                  <li>{t("hero.socialProof.champion")}</li>
-                  <li>{t("hero.socialProof.global")}</li>
-                </ul>
               </div>
-              <div
-                className="bl-media bl-hero-shot bl-enter"
-                style={{ ["--i" as string]: 2 }}
+
+              <ul
+                className="bl-index bl-enter"
+                style={{ ["--i" as string]: 3 }}
               >
-                <Image
-                  src="/images/blazeFitnessHome.png"
-                  alt={t("home.heroAlt")}
-                  width={2176}
-                  height={1266}
-                  sizes="(max-width: 1023px) 92vw, 720px"
-                  priority
-                />
-              </div>
+                {workMeta.map((meta, i) => {
+                  const project = work[i] ?? fallbackWork[i];
+                  return (
+                    <li key={meta.slug}>
+                      <Link href={`/portfolio#${meta.slug}`}>
+                        <strong>{project.name}</strong>
+                        <span>{project.tags[0]}</span>
+                        <ArrowRight size={18} aria-hidden="true" />
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
+
+            <ul className="bl-facts">
+              <li>{t("hero.socialProof.leadership")}</li>
+              <li>{t("hero.socialProof.champion")}</li>
+              <li>{t("hero.socialProof.global")}</li>
+            </ul>
           </div>
         </section>
 
-        {/* Work: three real platforms, three compositions */}
+        {/* Work: one image per product */}
         <section className="bl-sec" id="work">
           <div className="bl-wrap">
             <div className="bl-head">
-              <h2 className="bl-display bl-h2">
-                <Heading
-                  lead={t("home.work.title")}
-                  accent={t("home.work.titleHighlight")}
-                />
-              </h2>
+              <div className="bl-head-copy">
+                <h2 className="bl-display bl-h2">
+                  <Heading
+                    lead={t("home.work.title")}
+                    accent={t("home.work.titleHighlight")}
+                  />
+                </h2>
+                <p className="bl-lede">{t("home.work.intro")}</p>
+              </div>
               <Link
                 href="/portfolio"
                 className="bl-link bl-link--drawn"
-                style={{ fontWeight: 550 }}
+                style={{ fontWeight: 600 }}
               >
                 {t("home.work.viewAll")} →
               </Link>
             </div>
 
-            <Link href="/portfolio" className="bl-feature bl-card-link">
-              <div className="bl-media">
-                <Image
-                  src={projectImages[0].src}
-                  alt={altFor[0]}
-                  width={projectImages[0].w}
-                  height={projectImages[0].h}
-                  sizes="(max-width: 1023px) 92vw, 720px"
-                />
-              </div>
-              <div className="bl-case">
-                <blockquote className="bl-quote">“{feature.text}”</blockquote>
-                <div className="bl-who">
-                  <strong>{feature.name}</strong>
-                  <span>{feature.company}</span>
-                </div>
-                <span className="bl-result bl-mono">{feature.result}</span>
-              </div>
-            </Link>
-
-            <div className="bl-pair">
-              {pair.map((project, i) => (
-                <Link href="/portfolio" className="bl-card" key={project.name}>
-                  <div className="bl-media">
-                    <Image
-                      src={projectImages[i + 1].src}
-                      alt={altFor[i + 1]}
-                      width={projectImages[i + 1].w}
-                      height={projectImages[i + 1].h}
-                      sizes="(max-width: 767px) 92vw, 576px"
-                    />
-                  </div>
-                  <div>
-                    <blockquote className="bl-quote">
-                      “{project.text}”
-                    </blockquote>
-                    <div className="bl-who">
-                      <strong>{project.name}</strong>
-                      <span>{project.company}</span>
+            <ul className="bl-work-grid">
+              {workMeta.map((meta, i) => {
+                const project = work[i] ?? fallbackWork[i];
+                return (
+                  <li className="bl-work-item" key={meta.slug}>
+                    <Link
+                      href={`/portfolio#${meta.slug}`}
+                      className="bl-media"
+                      aria-label={`${project.name}: ${project.tagline}`}
+                    >
+                      <Image
+                        src={meta.image}
+                        alt={`${project.name}: ${project.tagline}`}
+                        width={2688}
+                        height={1512}
+                        sizes="(max-width: 767px) 92vw, 580px"
+                      />
+                    </Link>
+                    <div>
+                      <h3 className="bl-display">{project.name}</h3>
+                      <p>{project.tagline}</p>
                     </div>
-                    <span className="bl-result bl-mono">{project.result}</span>
-                  </div>
-                </Link>
-              ))}
-            </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
 
-        {/* Services: a ruled list, not a card grid */}
+        {/* Services: a ruled list */}
         <section className="bl-sec" id="services">
           <div className="bl-wrap">
             <div className="bl-head">
@@ -322,9 +267,7 @@ export default function Home() {
                   accent={t("services.titleHighlight")}
                 />
               </h2>
-              <p className="bl-lede" style={{ margin: 0 }}>
-                {t("services.description")}
-              </p>
+              <p className="bl-lede">{t("services.description")}</p>
             </div>
             <ul className="bl-services">
               {serviceKeys.map((key) => {
@@ -348,7 +291,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Founder: the dealt moment lives here */}
+        {/* Founder */}
         <section className="bl-sec" id="about">
           <div className="bl-wrap">
             <div className="bl-about">
@@ -362,17 +305,19 @@ export default function Home() {
                 />
               </div>
               <div className="bl-about-copy">
-                <h2 className="bl-display bl-h2" style={{ maxWidth: "16ch" }}>
+                <h2 className="bl-display bl-h2">
                   <Heading
                     lead={t("home.about.title")}
                     accent={t("home.about.titleHighlight")}
                   />
                 </h2>
-                <InkStatement text={t("services.conversion.description")} />
+                <p className="bl-statement">
+                  {t("services.conversion.description")}
+                </p>
                 <Link
                   href="/about"
                   className="bl-link bl-link--drawn"
-                  style={{ fontWeight: 550 }}
+                  style={{ fontWeight: 600 }}
                 >
                   {t("home.about.cta")} →
                 </Link>
@@ -381,30 +326,42 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Stack: a spec sheet in plain type */}
+        {/* Stack: official marks, one cell each */}
         <section className="bl-sec" id="stack">
           <div className="bl-wrap">
-            <div className="bl-stack">
-              <div className="bl-stack-intro">
-                <h2 className="bl-display bl-h2">
-                  <Heading
-                    lead={t("home.stack.title")}
-                    accent={t("home.stack.titleHighlight")}
-                  />
-                </h2>
-                <p className="bl-lede" style={{ margin: 0 }}>
-                  {t("technologies.description")}
-                </p>
-              </div>
-              <dl className="bl-specs">
-                {stack.map(([name, description]) => (
-                  <div className="bl-spec" key={name}>
-                    <dt className="bl-mono">{name}</dt>
-                    <dd>{description}</dd>
-                  </div>
-                ))}
-              </dl>
+            <div className="bl-head">
+              <h2 className="bl-display bl-h2">
+                <Heading
+                  lead={t("home.stack.title")}
+                  accent={t("home.stack.titleHighlight")}
+                />
+              </h2>
+              <p className="bl-lede">{t("technologies.description")}</p>
             </div>
+            <ul className="bl-stack-grid">
+              {stack.map((tech) => {
+                const logo = stackLogos[tech.name];
+                return (
+                  <li className="bl-tech" key={tech.name}>
+                    {logo ? (
+                      <span
+                        className="bl-logo"
+                        role="img"
+                        aria-label={`${tech.name} logo`}
+                        style={
+                          {
+                            "--src": `url(/logos/${logo.file}.svg)`,
+                            ...(logo.color ? { "--c": logo.color } : {}),
+                          } as React.CSSProperties
+                        }
+                      />
+                    ) : null}
+                    <strong>{tech.name}</strong>
+                    <p>{tech.description}</p>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
 
@@ -418,7 +375,7 @@ export default function Home() {
             <div className="bl-close-row">
               <Link href="/contact" className="bl-btn bl-btn--solid">
                 {t("cta.button")}
-                <ArrowRight size={18} aria-hidden="true" />
+                <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
               <span className="bl-note">{t("cta.urgency")}</span>
             </div>

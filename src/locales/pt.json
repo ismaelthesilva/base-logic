@@ -17,7 +17,8 @@
       "leadership": "20+ Anos de Experiência em Liderança",
       "champion": "2x Campeão Mundial de BJJ",
       "global": "Auckland, NZ · Disponível Remotamente para EUA"
-    }
+    },
+    "imageAlt": "Projetos em destaque da Base Logic Labs: BJJ Champ, JFit, Fructus e Veni Estudo Bíblico"
   },
   "services": {
     "badge": "Serviços Principais",
@@ -256,21 +257,78 @@
     }
   },
   "portfolio": {
-    "badge": "Casos de Sucesso",
-    "title": "Trabalho Que Entrega",
-    "titleHighlight": "Resultados",
-    "subtitle": "Projetos reais resolvendo problemas reais de negócio",
-    "description": "De plataformas SaaS a soluções de e-commerce - produtos construídos para escalar",
-    "tabs": {
-      "all": "Todos os Projetos",
-      "software": "Software & SaaS",
-      "growth": "Crescimento & Estratégia"
-    },
-    "cta": {
-      "title": "Pronto para Ser Nosso Próximo Caso de Sucesso?",
-      "description": "Junte-se ao nosso portfólio de empresas bem-sucedidas que transformaram seus resultados.",
-      "button": "Iniciar Seu Projeto"
-    }
+    "title": "Trabalho que Entrega Resultados",
+    "intro": "Quatro produtos lançados pela Base Logic Labs e o trabalho de crescimento por trás deles.",
+    "does": "O que faz",
+    "builtWith": "Construído com",
+    "details": [
+      {
+        "highlights": [
+          "Agenda semanal de treinos e sequência de treinos",
+          "Biblioteca de exercícios com demonstrações em vídeo",
+          "Planos de força e recuperação para o tatame",
+          "Vídeos de técnica e plano de jogo personalizado"
+        ],
+        "stack": ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Stripe"]
+      },
+      {
+        "highlights": [
+          "Treinos guiados com registro série a série",
+          "Progressão linear que aumenta a carga automaticamente",
+          "Sugestões de recuperação conforme o que foi treinado",
+          "Desafios mensais e acompanhamento do peso corporal",
+          "Gestão de coach e aluno"
+        ],
+        "stack": ["Next.js", "TypeScript", "PostgreSQL", "Stripe"]
+      },
+      {
+        "highlights": [
+          "Orçamento multimoeda e patrimônio líquido",
+          "Alocação de ativos e mapa de posições",
+          "Retorno real acompanhado ao longo do tempo",
+          "11 idiomas, incluindo árabe da direita para a esquerda",
+          "Código aberto (AGPL-3.0), com seus dados guardados localmente"
+        ],
+        "stack": []
+      },
+      {
+        "highlights": [
+          "Leitor da Bíblia com planos de leitura",
+          "Planos de estudo guiados e cursos",
+          "Biblioteca de livros, música e sermões",
+          "Versículo do dia e acompanhamento de progresso"
+        ],
+        "stack": []
+      }
+    ],
+    "moreTitle": "Mais trabalhos",
+    "moreIntro": "E-commerce, publicação e funis construídos com o mesmo raciocínio de produto.",
+    "more": [
+      {
+        "name": "Soute Doces E-commerce",
+        "category": "Plataforma de e-commerce",
+        "description": "Loja de alto desempenho otimizada para conexões lentas, com nota 90+ no Lighthouse e gestão de estoque.",
+        "result": "180% de aumento nas vendas, pedidos processados 60% mais rápido",
+        "url": "https://soutedoces.com",
+        "cta": "Visitar soutedoces.com"
+      },
+      {
+        "name": "Série de Livros e Projetos",
+        "category": "Lançamento de produto editorial",
+        "description": "Estratégia de lançamento de uma trilogia na Amazon KDP: SEO, estratégia de capa e coordenação de lançamento multiplataforma.",
+        "result": "Série de 3 livros lançada com bom ranqueamento na Amazon",
+        "url": "https://www.amazon.com/stores/author/B082KDLF1H",
+        "cta": "Ver na Amazon"
+      },
+      {
+        "name": "Funis de Alta Conversão",
+        "category": "Arquitetura de VSL e landing pages",
+        "description": "Sistema de VSL e landing pages guiado por psicologia: vendas por narrativa, quebra de objeções e redução do CAC.",
+        "result": "12,5% de conversão, mais de US$ 65 mil em receita",
+        "url": "https://bjjchamp.net/bjjmentoria",
+        "cta": "Ver campanha"
+      }
+    ]
   },
   "investments": {
     "title": "Dashboard de Investimentos",
@@ -290,9 +348,42 @@
   "home": {
     "heroAlt": "Site da Blaze Fitness, desenvolvido pela Base Logic Labs",
     "work": {
-      "title": "Três clientes,",
-      "titleHighlight": "três plataformas.",
-      "viewAll": "Ver o portfólio completo"
+      "title": "Quatro produtos,",
+      "titleHighlight": "um estúdio.",
+      "viewAll": "Ver o portfólio completo",
+      "projects": [
+        {
+          "name": "BJJ Champ",
+          "tagline": "Treine melhor. Compita por mais tempo.",
+          "description": "Planos de força, recuperação e jogo para atletas de BJJ: agenda semanal de treinos, biblioteca de exercícios com demonstrações em vídeo e técnicas, construída sobre o método do bicampeão mundial de BJJ Ismael Silva.",
+          "tags": ["SaaS vertical", "iOS · Android", "Assinaturas"],
+          "cta": "Visitar bjjchamp.net"
+        },
+        {
+          "name": "JFit",
+          "tagline": "Seus treinos. Suas cargas. Seus dados.",
+          "description": "O app de treino para quem levanta peso e para seus treinadores. Treinos guiados, progressão inteligente e planos que consideram a recuperação, com gestão de coach e aluno embutida.",
+          "tags": ["SaaS fitness", "iOS · Android", "Coach + aluno"],
+          "cta": "Visitar jackiesouto.com"
+        },
+        {
+          "name": "Fructus",
+          "tagline": "Bonito, simples e privado.",
+          "description": "Um acompanhador de investimentos multimoeda: orçamento, alocação de ativos e retorno real em web, iOS e Android. Código aberto, com seus dados nas suas mãos.",
+          "tags": ["Fintech", "Web · iOS · Android", "Código aberto"],
+          "cta": "Conhecer o Fructus"
+        },
+        {
+          "name": "Veni Estudo Bíblico",
+          "tagline": "Escritura, estudo e recursos num só lugar.",
+          "description": "Um app de estudo bíblico para discípulos de hoje: planos de leitura, biblioteca de livros e sermões e ferramentas de estudo numa interface calma. Disponível para iOS e Android.",
+          "tags": ["Fé + estudo", "iOS · Android", "Biblioteca + planos"],
+          "cta": ""
+        }
+      ],
+      "intro": "Apps que eu projeto, construo e opero: cada um é um produto vertical, com público e marca próprios.",
+      "platformLabel": "Plataformas",
+      "more": "Mais sobre cada projeto"
     },
     "about": {
       "title": "Engenharia, apoiada pela",
@@ -302,7 +393,57 @@
     },
     "stack": {
       "title": "A stack,",
-      "titleHighlight": "sem surpresas."
+      "titleHighlight": "sem surpresas.",
+      "items": [
+        {
+          "name": "Next.js",
+          "description": "Framework React de nível de produção para apps web modernos"
+        },
+        {
+          "name": "TypeScript",
+          "description": "Código tipado para confiabilidade de nível empresarial"
+        },
+        {
+          "name": "Node.js",
+          "description": "Runtime JavaScript de alto desempenho no servidor"
+        },
+        {
+          "name": "PostgreSQL",
+          "description": "Banco de dados robusto para arquitetura de dados escalável"
+        },
+        {
+          "name": "Prisma",
+          "description": "ORM tipado com fluxo de migrações limpo"
+        },
+        {
+          "name": "Neon",
+          "description": "Postgres serverless que escala a zero"
+        },
+        {
+          "name": "Tailwind CSS",
+          "description": "CSS utilitário para desenvolver interfaces com rapidez"
+        },
+        {
+          "name": "Stripe",
+          "description": "Infraestrutura de pagamentos para assinaturas e checkout"
+        },
+        {
+          "name": "Supabase",
+          "description": "Autenticação, storage e tempo real sobre Postgres open source"
+        },
+        {
+          "name": "Vercel",
+          "description": "Deploy na borda para o melhor desempenho"
+        },
+        {
+          "name": "Anthropic",
+          "description": "API do Claude para recursos inteligentes nos produtos"
+        },
+        {
+          "name": "GitHub",
+          "description": "Controle de versão e CI para entrega contínua"
+        }
+      ]
     },
     "projectAlts": [
       "Site da Jackie Souto Academy",

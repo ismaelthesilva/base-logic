@@ -3,41 +3,32 @@
 import React from "react";
 import { useLanguage } from "../contexts/LanguageContext";
 
+// Flags are served from /public/flags so they never depend on a third-party host.
+const options = [
+  { code: "en", label: "English", short: "EN", flag: "/flags/us.svg" },
+  { code: "pt", label: "Português", short: "PT", flag: "/flags/br.svg" },
+] as const;
+
 const LanguageSwitcher = () => {
   const { language, changeLanguage } = useLanguage();
 
   return (
-    <div className="flex items-center gap-0.5 p-0.5 rounded-full bg-slate-100 dark:bg-slate-800">
-      <button
-        onClick={() => changeLanguage("en")}
-        title="English"
-        className={`flex items-center justify-center w-6 h-6 rounded-full transition-all duration-200 ${
-          language === "en"
-            ? "ring-2 ring-indigo-500 shadow-sm"
-            : "grayscale opacity-40 hover:opacity-60"
-        }`}
-      >
-        <img
-          src="https://flagcdn.com/us.svg"
-          alt="English"
-          className="w-5 h-5 rounded-full object-cover"
-        />
-      </button>
-      <button
-        onClick={() => changeLanguage("pt")}
-        title="Português"
-        className={`flex items-center justify-center w-6 h-6 rounded-full transition-all duration-200 ${
-          language === "pt"
-            ? "ring-2 ring-green-500 shadow-sm"
-            : "grayscale opacity-40 hover:opacity-60"
-        }`}
-      >
-        <img
-          src="https://flagcdn.com/br.svg"
-          alt="Português"
-          className="w-5 h-5 rounded-full object-cover"
-        />
-      </button>
+    <div className="bl-lang" role="group" aria-label="Language / Idioma">
+      {options.map((option) => (
+        <button
+          key={option.code}
+          type="button"
+          onClick={() => changeLanguage(option.code)}
+          aria-pressed={language === option.code}
+          aria-label={option.label}
+          title={option.label}
+          className="bl-lang-btn"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={option.flag} alt="" width={18} height={18} />
+          <span>{option.short}</span>
+        </button>
+      ))}
     </div>
   );
 };
