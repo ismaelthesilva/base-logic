@@ -1,436 +1,435 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import {
-  ArrowRight,
-  CheckCircle,
-  Play,
-  Star,
-  TrendingUp,
-  Users,
-  Zap,
-  Target,
-  FileText,
-  Video,
-  Image as ImageIcon,
-  Globe,
-  Code,
-} from "lucide-react";
 import Footer from "@/components/Footer";
 import { DeveloperFooter } from "@/components/FooterDev";
+import "./home.css";
+
+type Project = {
+  name: string;
+  company: string;
+  text: string;
+  result: string;
+};
+
+const projectImages = [
+  {
+    src: "/images/bjjchampHome.png",
+    w: 2740,
+    h: 1570,
+  },
+  {
+    src: "/images/jackieHome.png",
+    w: 1247,
+    h: 849,
+  },
+  {
+    src: "/images/souteDocesHome.png",
+    w: 1780,
+    h: 1174,
+  },
+];
+
+// Fallbacks when a locale has no `testimonials.items` array.
+const fallbackProjects: Project[] = [
+  {
+    name: "BJJ Championship",
+    company: "World BJJ Championships",
+    text: "The BJJChamp platform now handles 10K+ monthly users with real-time data and complex role-based permissions. Outstanding product engineering.",
+    result: "10K+ Monthly Users",
+  },
+  {
+    name: "Jackie Souto",
+    company: "Jackie Souto Academy",
+    text: "Ismael built a complete SaaS platform for my academy with payment integration, course management, and user authentication. The technical execution was flawless.",
+    result: "300+ Active Students",
+  },
+  {
+    name: "Soute Doces",
+    company: "E-commerce Platform",
+    text: "The performance optimization for our e-commerce platform was incredible. 90+ Lighthouse scores and sales increased by 180%.",
+    result: "180% Sales Increase",
+  },
+];
+
+const stack = [
+  ["Next.js", "Production-grade React framework for modern web apps"],
+  ["TypeScript", "Type-safe code for enterprise reliability"],
+  ["PostgreSQL", "Enterprise database for scalable data architecture"],
+  ["Node.js", "High-performance server-side JavaScript runtime"],
+  ["Tailwind CSS", "Utility-first CSS for rapid UI development"],
+  ["Prisma + Neon", "Type-safe ORM with serverless Postgres"],
+  ["AI Integration", "OpenAI & Anthropic APIs for intelligent features"],
+  ["Vercel", "Edge deployment for optimal performance"],
+];
+
+const serviceKeys = ["fullStack", "conversion", "speed"] as const;
+
+const fallbackFeatures: Record<(typeof serviceKeys)[number], string[]> = {
+  fullStack: [
+    "Next.js & React",
+    "Node.js Backend",
+    "PostgreSQL Database",
+    "API Design",
+  ],
+  conversion: [
+    "Psychology-Driven UX",
+    "User Retention Strategies",
+    "Conversion Optimization",
+    "A/B Testing Framework",
+  ],
+  speed: [
+    "Rapid MVP Development",
+    "AI-Enhanced Workflows",
+    "Agile Methodology",
+    "Continuous Deployment",
+  ],
+};
+
+/** Heading with the last word of the first part, or a second part, in italic accent. */
+function Heading({ lead, accent }: { lead: string; accent?: string }) {
+  return (
+    <>
+      {lead} {accent ? <em>{accent}</em> : null}
+    </>
+  );
+}
+
+/**
+ * The page's one dealt moment: the founder statement takes ink word by word
+ * as its section scrolls through the viewport. Everything reads fully inked
+ * until JS runs, and under reduced motion.
+ */
+function InkStatement({ text }: { text: string }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const words = Array.from(el.querySelectorAll<HTMLElement>(".w"));
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // 0 when the paragraph's top enters at 85% of the viewport, 1 when
+      // its bottom reaches 45%.
+      const start = vh * 0.85;
+      const end = vh * 0.45 - rect.height;
+      const p = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
+      const lit = Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle("on", i < lit));
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [text]);
+
+  return (
+    <p ref={ref} className="bl-ink">
+      {text.split(" ").map((word, i) => (
+        <React.Fragment key={i}>
+          <span className="w on">{word}</span>{" "}
+        </React.Fragment>
+      ))}
+    </p>
+  );
+}
 
 export default function Home() {
   const { t } = useLanguage();
 
-  const technologiesStable = [
-    {
-      name: "Next.js",
-      icon: "⚡",
-      description: "Production-grade React framework for modern web apps",
-    },
-    {
-      name: "TypeScript",
-      icon: "📘",
-      description: "Type-safe code for enterprise reliability",
-    },
-    {
-      name: "PostgreSQL",
-      icon: "🐘",
-      description: "Enterprise database for scalable data architecture",
-    },
-    {
-      name: "Node.js",
-      icon: "🟢",
-      description: "High-performance server-side JavaScript runtime",
-    },
-    {
-      name: "Tailwind CSS",
-      icon: "🎨",
-      description: "Utility-first CSS for rapid UI development",
-    },
-    {
-      name: "Prisma + Neon",
-      icon: "🗄️",
-      description: "Type-safe ORM with serverless Postgres",
-    },
-    {
-      name: "AI Integration",
-      icon: "🤖",
-      description: "OpenAI & Anthropic APIs for intelligent features",
-    },
-    {
-      name: "Vercel",
-      icon: "▲",
-      description: "Edge deployment for optimal performance",
-    },
-  ];
+  const translated = t("testimonials.items");
+  const projects: Project[] = Array.isArray(translated)
+    ? (translated as Project[])
+    : fallbackProjects;
+  // Order for the layout: the BJJChamp platform leads, so pick it by name.
+  const ordered = [
+    projects.find((p) => /bjj/i.test(p.name)),
+    projects.find((p) => /jackie/i.test(p.name)),
+    projects.find((p) => /soute doces|doces/i.test(p.name)),
+  ].map((p, i) => p ?? projects[i] ?? fallbackProjects[i]);
 
-  const services = [
-    {
-      titleKey: "services.fullStack.title",
-      title: "Full Stack Architecture",
-      descriptionKey: "services.fullStack.description",
-      description:
-        "Enterprise-grade web applications built with Next.js, Node.js, and PostgreSQL. Scalable, secure, and optimized for performance.",
-      icon: <Code className="h-8 w-8" />,
-      featuresKey: "services.fullStack.features",
-      features: [
-        "Next.js & React",
-        "Node.js Backend",
-        "PostgreSQL Database",
-        "API Design",
-      ],
-    },
-    {
-      titleKey: "services.conversion.title",
-      title: "Conversion Engineering",
-      descriptionKey: "services.conversion.description",
-      description:
-        "Using psychology to reduce churn and increase user retention. Every interface decision is backed by behavioral science.",
-      icon: <Target className="h-8 w-8" />,
-      featuresKey: "services.conversion.features",
-      features: [
-        "Psychology-Driven UX",
-        "User Retention Strategies",
-        "Conversion Optimization",
-        "A/B Testing Framework",
-      ],
-    },
-    {
-      titleKey: "services.speed.title",
-      title: "Speed to Market",
-      descriptionKey: "services.speed.description",
-      description:
-        "AI-enhanced workflows for rapid MVP delivery. Get to market faster with proven frameworks and automation.",
-      icon: <Zap className="h-8 w-8" />,
-      featuresKey: "services.speed.features",
-      features: [
-        "Rapid MVP Development",
-        "AI-Enhanced Workflows",
-        "Agile Methodology",
-        "Continuous Deployment",
-      ],
-    },
-  ];
+  const altList = t("home.projectAlts");
+  const alts: string[] = Array.isArray(altList)
+    ? altList
+    : [
+        "BJJChamp platform home page",
+        "Jackie Souto Academy website",
+        "Soute Doces e-commerce home page",
+      ];
+  // projectAlts is written in the same order as the locale's testimonials
+  // (Jackie, BJJChamp, Soute Doces); remap to the layout order.
+  const altFor = [alts[1], alts[0], alts[2]];
 
-  const testimonials = [
-    {
-      name: "Jackie Souto",
-      company: "Jackie Souto Academy",
-      text: "Ismael built a complete SaaS platform for my academy with payment integration, course management, and user authentication. The technical execution was flawless.",
-      result: "300+ Active Students",
-    },
-    {
-      name: "BJJ Championship",
-      company: "World BJJ Championships",
-      text: "The BJJChamp platform now handles 10K+ monthly users with real-time data and complex role-based permissions. Outstanding product engineering.",
-      result: "10K+ Monthly Users",
-    },
-    {
-      name: "Soute Doces",
-      company: "E-commerce Platform",
-      text: "The performance optimization for our e-commerce platform was incredible. 90+ Lighthouse scores and sales increased by 180%.",
-      result: "180% Sales Increase",
-    },
-  ];
+  const heroWords = String(t("hero.title")).split(" ");
+  const heroLead = heroWords.slice(0, -1).join(" ");
+  const heroAccent = heroWords.slice(-1)[0];
+
+  const guarantees = t("cta.guarantees");
+  const guaranteeList: string[] = Array.isArray(guarantees)
+    ? guarantees
+    : ["Based in Auckland, NZ", "US clients welcome", "Free strategy call"];
+
+  const [feature, ...pair] = ordered;
 
   return (
-    <div
-      className="min-h-screen bg-background text-foreground"
-      suppressHydrationWarning={true}
-    >
-      {/* Hero Section - Base Logic Labs Branding */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-900 to-slate-900">
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-blue-600/20 to-purple-600/20 animate-pulse"></div>
-          <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-bounce"></div>
-          <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse"></div>
-        </div>
-        <div className="relative container mx-auto px-4 py-20 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center text-white">
-            <img
-              src="/ismacopyLogo.png"
-              alt="Base Logic Labs Logo"
-              className="mx-auto mb-6 w-24 h-24 rounded-2xl shadow-lg"
-            />
-            <h1 className="text-5xl sm:text-7xl font-extrabold mb-6 pb-2 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-              {t("hero.title")}
-            </h1>
-            <p className="text-xl sm:text-2xl mb-8 leading-relaxed text-gray-200 font-medium">
-              {t("hero.description")}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-              <Button
-                asChild
-                size="lg"
-                className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-bold text-lg px-8 py-4 shadow-2xl hover:shadow-blue-500/25 transition-all duration-300"
-              >
-                <Link href="/portfolio">
-                  {t("hero.ctaPrimary")}
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="border-white/30 text-white hover:bg-white/10 backdrop-blur-sm"
-              >
-                <Link href="/contact">{t("hero.ctaSecondary")}</Link>
-              </Button>
-            </div>
-            {/* Social Proof */}
-            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 mb-8">
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-6 text-sm">
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-5 w-5 text-green-400" />
-                  <span>{t("hero.socialProof.leadership")}</span>
-                </div>
-                <div className="hidden sm:block h-6 w-px bg-white/30"></div>
-                <div className="flex items-center gap-2">
-                  <Star className="h-5 w-5 text-yellow-400 fill-yellow-400" />
-                  <span>{t("hero.socialProof.champion")}</span>
-                </div>
-                <div className="hidden sm:block h-6 w-px bg-white/30"></div>
-                <div className="flex items-center gap-2">
-                  <Globe className="h-5 w-5 text-blue-400" />
-                  <span>{t("hero.socialProof.global")}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Value Propositions Section */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16" suppressHydrationWarning={true}>
-            <Badge className="mb-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white">
-              {t("services.badge")}
-            </Badge>
-            <h2 className="text-4xl font-bold mb-6 text-slate-900 dark:text-white">
-              {t("services.title")}{" "}
-              <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-                {t("services.titleHighlight")}
-              </span>
-            </h2>
-            <p className="text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
-              {t("services.description")}
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {services.map((service, index) => (
-              <Card
-                key={index}
-                className="bg-card border hover:border-primary/30 transition-all duration-300 hover:shadow-xl"
-              >
-                <CardHeader>
-                  <div className="flex flex-col items-center text-center mb-4">
-                    <div className="p-4 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg text-white mb-4">
-                      {service.icon}
-                    </div>
-                    <CardTitle className="text-xl text-slate-900 dark:text-white">
-                      {t(service.titleKey)}
-                    </CardTitle>
-                  </div>
-                  <CardDescription className="text-base leading-relaxed text-slate-600 dark:text-slate-300 text-center">
-                    {t(service.descriptionKey)}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2">
-                    {(Array.isArray(t(service.featuresKey))
-                      ? (t(service.featuresKey) as string[])
-                      : service.features
-                    ).map((feature: string, idx: number) => (
-                      <li key={idx} className="flex items-center gap-2">
-                        <CheckCircle className="h-4 w-4 text-green-500 dark:text-green-400" />
-                        <span className="text-sm text-slate-600 dark:text-slate-300">
-                          {feature}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Technologies Section */}
-      <section className="py-20 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16" suppressHydrationWarning={true}>
-            <Badge className="mb-4 bg-gradient-to-r from-indigo-500 to-cyan-600 text-white">
-              {t("technologies.badge")}
-            </Badge>
-            <h2 className="text-4xl font-bold mb-6 text-slate-900 dark:text-white">
-              {t("technologies.title")}{" "}
-              <span className="bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
-                {t("technologies.titleHighlight")}
-              </span>
-            </h2>
-            <p className="text-xl text-slate-600 dark:text-slate-300">
-              {t("technologies.description")}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-6xl mx-auto">
-            {technologiesStable.map((tech, index) => (
-              <Card
-                key={index}
-                className="text-center bg-card border hover:border-primary/30 transition-all duration-300 hover:shadow-lg"
-              >
-                <CardHeader className="pb-2">
-                  <div className="text-4xl mb-2">{tech.icon}</div>
-                  <CardTitle className="text-lg text-gray-900 dark:text-white">
-                    {tech.name}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription className="text-sm text-gray-500 dark:text-gray-400">
-                    {tech.description}
-                  </CardDescription>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials Section */}
-      <section className="py-20 bg-gradient-to-r from-blue-50 via-purple-50 to-blue-50 dark:from-slate-800 dark:via-slate-900 dark:to-slate-800">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16" suppressHydrationWarning={true}>
-            <Badge className="mb-4 bg-gradient-to-r from-cyan-500 to-teal-600 text-white font-semibold">
-              {t("testimonials.badge")}
-            </Badge>
-            <h2 className="text-4xl font-bold mb-6 text-black dark:text-white">
-              {t("testimonials.title")}{" "}
-              <span className="bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">
-                {t("testimonials.titleHighlight")}
-              </span>
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {testimonials.map((testimonial, index) => (
-              <Card
-                key={index}
-                className="bg-white dark:bg-slate-800/90 backdrop-blur-md border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-600 hover:shadow-xl transition-all duration-300"
-              >
-                <CardHeader>
-                  <div className="flex items-center gap-4 mb-4">
-                    <Avatar className="border-2 border-blue-200 dark:border-blue-400">
-                      <AvatarFallback className="bg-gradient-to-br from-blue-500 to-purple-600 text-white font-bold">
-                        {testimonial.name
-                          .split(" ")
-                          .map((n) => n[0])
-                          .join("")}
-                      </AvatarFallback>
-                    </Avatar>
-                    <div>
-                      <CardTitle className="text-slate-900 dark:text-white font-bold">
-                        {testimonial.name}
-                      </CardTitle>
-                      <CardDescription className="text-blue-600 dark:text-blue-300 font-medium">
-                        {testimonial.company}
-                      </CardDescription>
-                    </div>
-                  </div>
-                  <div className="flex gap-1 mb-4">
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className="h-4 w-4 fill-yellow-400 text-yellow-400 dark:fill-yellow-300 dark:text-yellow-300"
-                      />
-                    ))}
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-slate-700 dark:text-slate-200 mb-4 italic leading-relaxed">
-                    "{testimonial.text}"
-                  </p>
-                  <Badge className="bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold">
-                    {testimonial.result}
-                  </Badge>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-br from-gray-50 via-white to-gray-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 relative overflow-hidden">
-        {/* Animated background elements */}
-        <div className="absolute inset-0 opacity-30">
-          <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-cyan-500/20 rounded-full blur-3xl animate-bounce"></div>
-        </div>
-
-        <div
-          className="relative container mx-auto px-4 text-center"
-          suppressHydrationWarning={true}
-        >
-          <Badge className="mb-6 bg-gradient-to-r from-indigo-500 to-cyan-600 text-white">
-            {t("cta.badge")}
-          </Badge>
-          <h2 className="text-4xl sm:text-5xl font-bold mb-6 text-black dark:text-white">
-            {t("cta.title")}{" "}
-            <span className="bg-gradient-to-r from-indigo-400 to-cyan-500 bg-clip-text text-transparent">
-              {t("cta.titleHighlight")}
-            </span>
-          </h2>
-          <p className="text-xl mb-8 max-w-3xl mx-auto leading-relaxed text-slate-600 dark:text-slate-300">
-            {t("cta.description")}
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-            <Button
-              size="lg"
-              className="bg-gradient-to-r from-indigo-600 to-cyan-700 hover:from-indigo-700 hover:to-cyan-800 text-white font-bold text-lg px-8 py-4 shadow-2xl hover:shadow-indigo-500/25 transition-all duration-300"
+    <div className="bl" suppressHydrationWarning>
+      <main>
+        {/* Hero: alone on the first screen */}
+        <section className="bl-hero">
+          <div className="bl-wrap">
+            <h1
+              className="bl-display bl-enter"
+              style={{ ["--i" as string]: 0 }}
             >
-              {t("cta.button")}
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-            <div className="text-sm text-slate-500 dark:text-slate-400">
-              {t("cta.urgency")}
+              {heroLead} <em>{heroAccent}</em>
+            </h1>
+            <div className="bl-hero-grid">
+              <div className="bl-hero-copy">
+                <p className="bl-enter" style={{ ["--i" as string]: 1 }}>
+                  {t("hero.description")}
+                </p>
+                <div
+                  className="bl-actions bl-enter"
+                  style={{ ["--i" as string]: 2 }}
+                >
+                  <Link href="/portfolio" className="bl-btn bl-btn--solid">
+                    {t("hero.ctaPrimary")}
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </Link>
+                  <Link href="/contact" className="bl-btn bl-btn--ghost">
+                    {t("hero.ctaSecondary")}
+                  </Link>
+                </div>
+                <ul
+                  className="bl-facts bl-enter"
+                  style={{ ["--i" as string]: 3 }}
+                >
+                  <li>{t("hero.socialProof.leadership")}</li>
+                  <li>{t("hero.socialProof.champion")}</li>
+                  <li>{t("hero.socialProof.global")}</li>
+                </ul>
+              </div>
+              <div
+                className="bl-media bl-hero-shot bl-enter"
+                style={{ ["--i" as string]: 2 }}
+              >
+                <Image
+                  src="/images/blazeFitnessHome.png"
+                  alt={t("home.heroAlt")}
+                  width={2176}
+                  height={1266}
+                  sizes="(max-width: 1023px) 92vw, 720px"
+                  priority
+                />
+              </div>
             </div>
           </div>
+        </section>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-8 text-sm text-slate-600 dark:text-slate-300">
-            {(Array.isArray(t("cta.guarantees"))
-              ? (t("cta.guarantees") as string[])
-              : [
-                  "Based in Auckland, NZ",
-                  "US clients welcome",
-                  "Free strategy call",
-                ]
-            ).map((guarantee: string, index: number) => (
-              <div key={index} className="flex items-center gap-2">
-                <CheckCircle className="h-5 w-5 text-cyan-500 dark:text-cyan-400" />
-                <span>{guarantee}</span>
+        {/* Work: three real platforms, three compositions */}
+        <section className="bl-sec" id="work">
+          <div className="bl-wrap">
+            <div className="bl-head">
+              <h2 className="bl-display bl-h2">
+                <Heading
+                  lead={t("home.work.title")}
+                  accent={t("home.work.titleHighlight")}
+                />
+              </h2>
+              <Link
+                href="/portfolio"
+                className="bl-link bl-link--drawn"
+                style={{ fontWeight: 550 }}
+              >
+                {t("home.work.viewAll")} →
+              </Link>
+            </div>
+
+            <Link href="/portfolio" className="bl-feature bl-card-link">
+              <div className="bl-media">
+                <Image
+                  src={projectImages[0].src}
+                  alt={altFor[0]}
+                  width={projectImages[0].w}
+                  height={projectImages[0].h}
+                  sizes="(max-width: 1023px) 92vw, 720px"
+                />
               </div>
-            ))}
+              <div className="bl-case">
+                <blockquote className="bl-quote">“{feature.text}”</blockquote>
+                <div className="bl-who">
+                  <strong>{feature.name}</strong>
+                  <span>{feature.company}</span>
+                </div>
+                <span className="bl-result bl-mono">{feature.result}</span>
+              </div>
+            </Link>
+
+            <div className="bl-pair">
+              {pair.map((project, i) => (
+                <Link href="/portfolio" className="bl-card" key={project.name}>
+                  <div className="bl-media">
+                    <Image
+                      src={projectImages[i + 1].src}
+                      alt={altFor[i + 1]}
+                      width={projectImages[i + 1].w}
+                      height={projectImages[i + 1].h}
+                      sizes="(max-width: 767px) 92vw, 576px"
+                    />
+                  </div>
+                  <div>
+                    <blockquote className="bl-quote">
+                      “{project.text}”
+                    </blockquote>
+                    <div className="bl-who">
+                      <strong>{project.name}</strong>
+                      <span>{project.company}</span>
+                    </div>
+                    <span className="bl-result bl-mono">{project.result}</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        {/* Services: a ruled list, not a card grid */}
+        <section className="bl-sec" id="services">
+          <div className="bl-wrap">
+            <div className="bl-head">
+              <h2 className="bl-display bl-h2">
+                <Heading
+                  lead={t("services.title")}
+                  accent={t("services.titleHighlight")}
+                />
+              </h2>
+              <p className="bl-lede" style={{ margin: 0 }}>
+                {t("services.description")}
+              </p>
+            </div>
+            <ul className="bl-services">
+              {serviceKeys.map((key) => {
+                const features = t(`services.${key}.features`);
+                return (
+                  <li className="bl-service" key={key}>
+                    <h3 className="bl-display">{t(`services.${key}.title`)}</h3>
+                    <p>{t(`services.${key}.description`)}</p>
+                    <ul>
+                      {(Array.isArray(features)
+                        ? (features as string[])
+                        : fallbackFeatures[key]
+                      ).map((feature) => (
+                        <li key={feature}>{feature}</li>
+                      ))}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+
+        {/* Founder: the dealt moment lives here */}
+        <section className="bl-sec" id="about">
+          <div className="bl-wrap">
+            <div className="bl-about">
+              <div className="bl-media bl-portrait">
+                <Image
+                  src="/images/isma-profile21.jpg"
+                  alt={t("home.about.alt")}
+                  width={1000}
+                  height={1000}
+                  sizes="(max-width: 767px) 70vw, 380px"
+                />
+              </div>
+              <div className="bl-about-copy">
+                <h2 className="bl-display bl-h2" style={{ maxWidth: "16ch" }}>
+                  <Heading
+                    lead={t("home.about.title")}
+                    accent={t("home.about.titleHighlight")}
+                  />
+                </h2>
+                <InkStatement text={t("services.conversion.description")} />
+                <Link
+                  href="/about"
+                  className="bl-link bl-link--drawn"
+                  style={{ fontWeight: 550 }}
+                >
+                  {t("home.about.cta")} →
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Stack: a spec sheet in plain type */}
+        <section className="bl-sec" id="stack">
+          <div className="bl-wrap">
+            <div className="bl-stack">
+              <div className="bl-stack-intro">
+                <h2 className="bl-display bl-h2">
+                  <Heading
+                    lead={t("home.stack.title")}
+                    accent={t("home.stack.titleHighlight")}
+                  />
+                </h2>
+                <p className="bl-lede" style={{ margin: 0 }}>
+                  {t("technologies.description")}
+                </p>
+              </div>
+              <dl className="bl-specs">
+                {stack.map(([name, description]) => (
+                  <div className="bl-spec" key={name}>
+                    <dt className="bl-mono">{name}</dt>
+                    <dd>{description}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        {/* Close */}
+        <section className="bl-sec bl-close" id="contact">
+          <div className="bl-wrap">
+            <h2 className="bl-display">
+              <Heading lead={t("cta.title")} accent={t("cta.titleHighlight")} />
+            </h2>
+            <p className="bl-lede">{t("cta.description")}</p>
+            <div className="bl-close-row">
+              <Link href="/contact" className="bl-btn bl-btn--solid">
+                {t("cta.button")}
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <span className="bl-note">{t("cta.urgency")}</span>
+            </div>
+            <ul className="bl-meta">
+              {guaranteeList.map((guarantee) => (
+                <li key={guarantee}>{guarantee}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </main>
 
       <Footer />
       <DeveloperFooter />

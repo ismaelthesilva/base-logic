@@ -286,5 +286,29 @@
     }
   },
   "language": "Idioma",
-  "theme": "Tema"
+  "theme": "Tema",
+  "home": {
+    "heroAlt": "Site da Blaze Fitness, desenvolvido pela Base Logic Labs",
+    "work": {
+      "title": "Três clientes,",
+      "titleHighlight": "três plataformas.",
+      "viewAll": "Ver o portfólio completo"
+    },
+    "about": {
+      "title": "Engenharia, apoiada pela",
+      "titleHighlight": "ciência comportamental.",
+      "cta": "Leia a história completa",
+      "alt": "Ismael Silva, fundador da Base Logic Labs"
+    },
+    "stack": {
+      "title": "A stack,",
+      "titleHighlight": "sem surpresas."
+    },
+    "projectAlts": [
+      "Site da Jackie Souto Academy",
+      "Página inicial da plataforma BJJChamp",
+      "Página inicial do e-commerce Soute Doces"
+    ],
+    "visit": "Ver o trabalho"
+  }
 }

@@ -1,0 +1,190 @@
+- generic [active] [ref=e1]:
+    - generic [ref=e2]:
+        - navigation [ref=e3]:
+            - generic [ref=e5]:
+                - link "Base Logic Labs Logo Base Logic" [ref=e7] [cursor=pointer]:
+                    - /url: /
+                    - img "Base Logic Labs Logo" [ref=e8]
+                    - generic [ref=e9]: Base Logic
+                - generic [ref=e10]:
+                    - link "Home" [ref=e11] [cursor=pointer]:
+                        - /url: /
+                    - link "About" [ref=e12] [cursor=pointer]:
+                        - /url: /about
+                    - link "Services" [ref=e13] [cursor=pointer]:
+                        - /url: /services
+                    - link "Contact" [ref=e14] [cursor=pointer]:
+                        - /url: /contact
+                    - link "Portfolio" [ref=e15] [cursor=pointer]:
+                        - /url: /portfolio
+                - generic [ref=e16]:
+                    - generic [ref=e17]:
+                        - button [ref=e18] [cursor=pointer]:
+                            - img "English" [ref=e19]
+                        - button [ref=e20] [cursor=pointer]:
+                            - img "Português" [ref=e21]
+                    - button "Switch to dark mode" [ref=e22] [cursor=pointer]:
+                        - generic [ref=e25]: Toggle theme
+                    - link [ref=e26] [cursor=pointer]:
+                        - /url: /auth/login
+                        - button "Login" [ref=e27]
+        - generic [ref=e28]:
+            - main [ref=e29]:
+                - generic [ref=e31]:
+                    - heading [level=1] [ref=e32]:
+                        - text: Engineered for
+                        - emphasis [ref=e33]: Growth
+                    - generic [ref=e34]:
+                        - generic [ref=e35]:
+                            - paragraph [ref=e36]: Helping small businesses in New Zealand and the US build web apps that actually grow your business — fast, reliable, and built to last.
+                            - generic [ref=e37]:
+                                - link "View Portfolio" [ref=e38] [cursor=pointer]:
+                                    - /url: /portfolio
+                                - link "Book a Free Call" [ref=e41] [cursor=pointer]:
+                                    - /url: /contact
+                            - list [ref=e42]:
+                                - listitem [ref=e43]: 20+ Years Leadership Experience
+                                - listitem [ref=e44]: 2x World BJJ Champion
+                                - listitem [ref=e45]: Auckland, NZ · US Remote Available
+                        - img "Blaze Fitness website, built by Base Logic Labs" [ref=e47]
+                - generic [ref=e49]:
+                    - generic [ref=e50]:
+                        - heading [level=2] [ref=e51]:
+                            - text: Three clients,
+                            - emphasis [ref=e52]: three platforms.
+                        - link "See the full portfolio →" [ref=e53] [cursor=pointer]:
+                            - /url: /portfolio
+                    - link "BJJChamp platform home page BJJ Championship World BJJ Championships 10K+ Monthly Users" [ref=e54] [cursor=pointer]:
+                        - /url: /portfolio
+                        - img "BJJChamp platform home page" [ref=e56]
+                        - generic [ref=e57]:
+                            - blockquote [ref=e58]: “The BJJChamp platform now handles 10K+ monthly users with real-time data and complex role-based permissions. Outstanding product engineering.”
+                            - generic [ref=e59]:
+                                - strong [ref=e60]: BJJ Championship
+                                - generic [ref=e61]: World BJJ Championships
+                            - generic [ref=e62]: 10K+ Monthly Users
+                    - generic [ref=e63]:
+                        - link "Jackie Souto Academy website Jackie Souto Jackie Souto Academy 300+ Active Students" [ref=e64] [cursor=pointer]:
+                            - /url: /portfolio
+                            - img "Jackie Souto Academy website" [ref=e66]
+                            - generic [ref=e67]:
+                                - blockquote [ref=e68]: “Ismael built a complete SaaS platform for my academy with payment integration, course management, and user authentication. The technical execution was flawless.”
+                                - generic [ref=e69]:
+                                    - strong [ref=e70]: Jackie Souto
+                                    - generic [ref=e71]: Jackie Souto Academy
+                                - generic [ref=e72]: 300+ Active Students
+                        - link "Soute Doces e-commerce home page Soute Doces E-commerce Platform 180% Sales Increase" [ref=e73] [cursor=pointer]:
+                            - /url: /portfolio
+                            - img "Soute Doces e-commerce home page" [ref=e75]
+                            - generic [ref=e76]:
+                                - blockquote [ref=e77]: “The performance optimization for our e-commerce platform was incredible. 90+ Lighthouse scores and sales increased by 180%.”
+                                - generic [ref=e78]:
+                                    - strong [ref=e79]: Soute Doces
+                                    - generic [ref=e80]: E-commerce Platform
+                                - generic [ref=e81]: 180% Sales Increase
+                - generic [ref=e83]:
+                    - generic [ref=e84]:
+                        - heading [level=2] [ref=e85]:
+                            - text: Where Engineering Meets
+                            - emphasis [ref=e86]: Business Growth
+                        - paragraph [ref=e87]: Product engineering that combines technical excellence with business strategy
+                    - list [ref=e88]:
+                        - listitem [ref=e89]:
+                            - heading "Full Stack Architecture" [level=3] [ref=e90]
+                            - paragraph [ref=e91]: Enterprise-grade web applications built with Next.js, Node.js, and PostgreSQL. Scalable, secure, and optimized for performance.
+                            - list [ref=e92]:
+                                - listitem [ref=e93]: —Next.js & React
+                                - listitem [ref=e94]: —Node.js Backend
+                                - listitem [ref=e95]: —PostgreSQL Database
+                                - listitem [ref=e96]: —API Design
+                        - listitem [ref=e97]:
+                            - heading "Conversion Engineering" [level=3] [ref=e98]
+                            - paragraph [ref=e99]: Using psychology to reduce churn and increase user retention. Every interface decision is backed by behavioral science.
+                            - list [ref=e100]:
+                                - listitem [ref=e101]: —Psychology-Driven UX
+                                - listitem [ref=e102]: —User Retention Strategies
+                                - listitem [ref=e103]: —Conversion Optimization
+                                - listitem [ref=e104]: —A/B Testing Framework
+                        - listitem [ref=e105]:
+                            - heading "Speed to Market" [level=3] [ref=e106]
+                            - paragraph [ref=e107]: AI-enhanced workflows for rapid MVP delivery. Get to market faster with proven frameworks and automation.
+                            - list [ref=e108]:
+                                - listitem [ref=e109]: —Rapid MVP Development
+                                - listitem [ref=e110]: —AI-Enhanced Workflows
+                                - listitem [ref=e111]: —Agile Methodology
+                                - listitem [ref=e112]: —Continuous Deployment
+                - generic [ref=e115]:
+                    - img "Ismael Silva, founder of Base Logic Labs" [ref=e117]
+                    - generic [ref=e118]:
+                        - heading [level=2] [ref=e119]:
+                            - text: Engineering, backed by
+                            - emphasis [ref=e120]: behavioural science.
+                        - paragraph [ref=e121]: Using psychology to reduce churn and increase user retention. Every interface decision is backed by behavioral science.
+                        - link "Read the full story →" [ref=e122] [cursor=pointer]:
+                            - /url: /about
+                - generic [ref=e125]:
+                    - generic [ref=e126]:
+                        - heading [level=2] [ref=e127]:
+                            - text: The stack,
+                            - emphasis [ref=e128]: no surprises.
+                        - paragraph [ref=e129]: Modern, reliable technologies used by successful small businesses across New Zealand and the United States
+                    - generic [ref=e130]:
+                        - generic [ref=e131]:
+                            - term [ref=e132]: Next.js
+                            - definition [ref=e133]: Production-grade React framework for modern web apps
+                        - generic [ref=e134]:
+                            - term [ref=e135]: TypeScript
+                            - definition [ref=e136]: Type-safe code for enterprise reliability
+                        - generic [ref=e137]:
+                            - term [ref=e138]: PostgreSQL
+                            - definition [ref=e139]: Enterprise database for scalable data architecture
+                        - generic [ref=e140]:
+                            - term [ref=e141]: Node.js
+                            - definition [ref=e142]: High-performance server-side JavaScript runtime
+                        - generic [ref=e143]:
+                            - term [ref=e144]: Tailwind CSS
+                            - definition [ref=e145]: Utility-first CSS for rapid UI development
+                        - generic [ref=e146]:
+                            - term [ref=e147]: Prisma + Neon
+                            - definition [ref=e148]: Type-safe ORM with serverless Postgres
+                        - generic [ref=e149]:
+                            - term [ref=e150]: AI Integration
+                            - definition [ref=e151]: OpenAI & Anthropic APIs for intelligent features
+                        - generic [ref=e152]:
+                            - term [ref=e153]: Vercel
+                            - definition [ref=e154]: Edge deployment for optimal performance
+                - generic [ref=e156]:
+                    - heading [level=2] [ref=e157]:
+                        - text: Ready to Build Something
+                        - emphasis [ref=e158]: That Actually Works?
+                    - paragraph [ref=e159]: Whether you're a small business in New Zealand or a US-based startup looking for a reliable developer — let's talk about building something great together.
+                    - generic [ref=e160]:
+                        - link "Get In Touch" [ref=e161] [cursor=pointer]:
+                            - /url: /contact
+                        - generic [ref=e164]: Free initial consultation · No obligation
+                    - list [ref=e165]:
+                        - listitem [ref=e166]: Based in Auckland, NZ
+                        - listitem [ref=e167]: US clients welcome
+                        - listitem [ref=e168]: Free strategy call
+            - contentinfo [ref=e169]:
+                - generic [ref=e170]:
+                    - navigation "Let's Work Together" [ref=e171]:
+                        - link "Contact" [ref=e172] [cursor=pointer]:
+                            - /url: /contact
+                        - link "Learn More About Us" [ref=e173] [cursor=pointer]:
+                            - /url: /about
+                        - link "Portfolio" [ref=e174] [cursor=pointer]:
+                            - /url: /portfolio
+                    - generic [ref=e175]: Base Logic Labs · Auckland, NZ
+            - generic [ref=e177]:
+                - generic [ref=e178]:
+                    - text: Developed by
+                    - link "Ismael Silva" [ref=e179] [cursor=pointer]:
+                        - /url: https://ismaelsilva.com
+                    - text: · Full Stack Product Engineer
+                - generic [ref=e180]:
+                    - link "LinkedIn" [ref=e181] [cursor=pointer]:
+                        - /url: https://linkedin.com/in/ismaelthesilva
+                    - link "GitHub" [ref=e186] [cursor=pointer]:
+                        - /url: https://github.com/ismaelthesilva
+    - alert [ref=e190]

@@ -54,13 +54,18 @@ const typeOptions = [
 export default function InvestmentsPage() {
   const [items, setItems] = useState<Asset[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [country, setCountry] = useState("");
   const [type, setType] = useState("");
   const [risk, setRisk] = useState("");
   const [query, setQuery] = useState("");
 
-  const fetchAssets = async () => {
-    setLoading(true);
+  const fetchAssets = async (cursor?: string) => {
+    const isFirstPage = !cursor;
+    if (isFirstPage) setLoading(true);
+    else setLoadingMore(true);
+
     try {
       const params = new URLSearchParams();
       if (country) params.set("country", country);
@@ -68,20 +73,27 @@ export default function InvestmentsPage() {
       if (risk) params.set("riskLevel", risk);
       if (query) params.set("q", query);
       params.set("limit", "100");
+      if (cursor) params.set("cursor", cursor);
 
       const res = await fetch(`/api/investments/assets?${params.toString()}`);
       const data: AssetResponse = await res.json();
-      setItems(data.items || []);
+      const newItems = data.items || [];
+
+      setItems((prev) => (isFirstPage ? newItems : [...prev, ...newItems]));
+      setNextCursor(data.nextCursor ?? null);
     } catch (error) {
       console.error("Failed to load assets", error);
-      setItems([]);
+      if (isFirstPage) setItems([]);
     } finally {
-      setLoading(false);
+      if (isFirstPage) setLoading(false);
+      else setLoadingMore(false);
     }
   };
 
   useEffect(() => {
+    setNextCursor(null);
     fetchAssets();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [country, type, risk]);
 
   const filtered = useMemo(() => {
@@ -103,35 +115,48 @@ export default function InvestmentsPage() {
 
   return (
     <ProtectedRoute>
-      <div className="min-h-screen bg-background text-foreground">
+      {/* Dark theme — matches the rest of the dashboard shell */}
+      <div className="min-h-screen bg-zinc-950 text-zinc-100">
         <div className="max-w-6xl mx-auto px-6 py-10 space-y-8">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold">Investments</h1>
-              <p className="text-muted-foreground">
+              <h1 className="text-3xl font-bold text-white">Investments</h1>
+              <p className="text-zinc-400">
                 Filter and explore assets in Brazil and USA.
               </p>
             </div>
             <div className="flex gap-2">
               <Link href="/dashboard/investments/learn">
-                <Button variant="outline">Learn</Button>
+                <Button
+                  variant="outline"
+                  className="border-zinc-700 text-zinc-300 hover:bg-zinc-800"
+                >
+                  Learn
+                </Button>
               </Link>
               <Link href="/dashboard">
-                <Button variant="outline">Back to Dashboard</Button>
+                <Button
+                  variant="outline"
+                  className="border-zinc-700 text-zinc-300 hover:bg-zinc-800"
+                >
+                  Back to Dashboard
+                </Button>
               </Link>
             </div>
           </div>
 
-          <Card>
+          <Card className="bg-zinc-900 border-zinc-800">
             <CardHeader>
-              <CardTitle>Filters</CardTitle>
+              <CardTitle className="text-zinc-300">Filters</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-4 md:grid-cols-4">
               <div className="space-y-2">
-                <Label htmlFor="country">Country</Label>
+                <Label htmlFor="country" className="text-zinc-400">
+                  Country
+                </Label>
                 <select
                   id="country"
-                  className="w-full border border-input rounded-md h-10 px-3 bg-background"
+                  className="w-full bg-zinc-800 border border-zinc-700 text-white rounded-md h-10 px-3"
                   value={country}
                   onChange={(e) => setCountry(e.target.value)}
                 >
@@ -143,10 +168,12 @@ export default function InvestmentsPage() {
                 </select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="type">Type</Label>
+                <Label htmlFor="type" className="text-zinc-400">
+                  Type
+                </Label>
                 <select
                   id="type"
-                  className="w-full border border-input rounded-md h-10 px-3 bg-background"
+                  className="w-full bg-zinc-800 border border-zinc-700 text-white rounded-md h-10 px-3"
                   value={type}
                   onChange={(e) => setType(e.target.value)}
                 >
@@ -158,10 +185,12 @@ export default function InvestmentsPage() {
                 </select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="risk">Risk</Label>
+                <Label htmlFor="risk" className="text-zinc-400">
+                  Risk
+                </Label>
                 <select
                   id="risk"
-                  className="w-full border border-input rounded-md h-10 px-3 bg-background"
+                  className="w-full bg-zinc-800 border border-zinc-700 text-white rounded-md h-10 px-3"
                   value={risk}
                   onChange={(e) => setRisk(e.target.value)}
                 >
@@ -173,41 +202,86 @@ export default function InvestmentsPage() {
                 </select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="search">Search</Label>
+                <Label htmlFor="search" className="text-zinc-400">
+                  Search
+                </Label>
                 <Input
                   id="search"
                   placeholder="Symbol or name"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
+                  className="bg-zinc-800 border-zinc-700 text-white placeholder:text-zinc-500"
                 />
               </div>
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="bg-zinc-900 border-zinc-800">
             <CardHeader>
-              <CardTitle>Assets</CardTitle>
+              <CardTitle className="text-zinc-300">Assets</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               {loading && (
-                <div className="text-muted-foreground">Loading...</div>
+                <div className="space-y-2 animate-pulse">
+                  {/* Table header shimmer */}
+                  <div className="flex gap-4 pb-2 border-b border-zinc-800">
+                    {[80, 160, 70, 70, 60, 70, 80, 50].map((w, i) => (
+                      <div
+                        key={i}
+                        className="h-3 rounded bg-zinc-800"
+                        style={{ width: w }}
+                      />
+                    ))}
+                  </div>
+                  {/* Row shimmers */}
+                  {Array.from({ length: 8 }).map((_, i) => (
+                    <div
+                      key={i}
+                      className="flex gap-4 py-3 border-b border-zinc-800/40"
+                    >
+                      {[80, 160, 70, 70, 60, 70, 80, 50].map((w, j) => (
+                        <div
+                          key={j}
+                          className="h-3 rounded bg-zinc-800"
+                          style={{ width: w, opacity: 1 - i * 0.08 }}
+                        />
+                      ))}
+                    </div>
+                  ))}
+                </div>
               )}
               {!loading && filtered.length === 0 && (
-                <div className="text-muted-foreground">No assets found.</div>
+                <div className="text-zinc-500">No assets found.</div>
               )}
               {!loading && filtered.length > 0 && (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <table className="w-full text-sm text-zinc-300">
                     <thead>
-                      <tr className="text-left border-b">
-                        <th className="py-2 pr-4">Symbol</th>
-                        <th className="py-2 pr-4">Name</th>
-                        <th className="py-2 pr-4">Price</th>
-                        <th className="py-2 pr-4">Dividend</th>
-                        <th className="py-2 pr-4">ROE</th>
-                        <th className="py-2 pr-4">Margin</th>
-                        <th className="py-2 pr-4">Debt/EBITDA</th>
-                        <th className="py-2 pr-4">Score</th>
+                      <tr className="text-left border-b border-zinc-700">
+                        <th className="py-2 pr-4 text-zinc-400 font-medium">
+                          Symbol
+                        </th>
+                        <th className="py-2 pr-4 text-zinc-400 font-medium">
+                          Name
+                        </th>
+                        <th className="py-2 pr-4 text-zinc-400 font-medium">
+                          Price
+                        </th>
+                        <th className="py-2 pr-4 text-zinc-400 font-medium">
+                          Dividend
+                        </th>
+                        <th className="py-2 pr-4 text-zinc-400 font-medium">
+                          ROE
+                        </th>
+                        <th className="py-2 pr-4 text-zinc-400 font-medium">
+                          Margin
+                        </th>
+                        <th className="py-2 pr-4 text-zinc-400 font-medium">
+                          Debt/EBITDA
+                        </th>
+                        <th className="py-2 pr-4 text-zinc-400 font-medium">
+                          Score
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
@@ -226,16 +300,21 @@ export default function InvestmentsPage() {
                         ).total;
 
                         return (
-                          <tr key={asset.id} className="border-b last:border-0">
+                          <tr
+                            key={asset.id}
+                            className="border-b border-zinc-800/60 last:border-0 hover:bg-zinc-800/30 transition-colors"
+                          >
                             <td className="py-3 pr-4 font-medium">
                               <Link
                                 href={`/dashboard/investments/${asset.symbol}?country=${asset.country}`}
-                                className="text-primary hover:underline"
+                                className="text-indigo-400 hover:text-indigo-300 hover:underline"
                               >
                                 {asset.symbol}
                               </Link>
                             </td>
-                            <td className="py-3 pr-4">{asset.name}</td>
+                            <td className="py-3 pr-4 text-zinc-300">
+                              {asset.name}
+                            </td>
                             <td className="py-3 pr-4">
                               {formatCurrency(asset.currentPrice, currency)}
                             </td>
@@ -251,12 +330,38 @@ export default function InvestmentsPage() {
                             <td className="py-3 pr-4">
                               {formatNumber(debtToEbitda)}
                             </td>
-                            <td className="py-3 pr-4">{score}/4</td>
+                            <td className="py-3 pr-4 font-medium">
+                              <span
+                                className={
+                                  score >= 3
+                                    ? "text-emerald-400"
+                                    : score <= 1
+                                    ? "text-red-400"
+                                    : "text-amber-400"
+                                }
+                              >
+                                {score}/4
+                              </span>
+                            </td>
                           </tr>
                         );
                       })}
                     </tbody>
                   </table>
+                </div>
+              )}
+              {/* Load More — shows when the API returned a nextCursor */}
+              {!loading && nextCursor && (
+                <div className="flex justify-center pt-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => fetchAssets(nextCursor)}
+                    disabled={loadingMore}
+                    className="border-zinc-700 text-zinc-300 hover:bg-zinc-800"
+                  >
+                    {loadingMore ? "Loading…" : "Load more"}
+                  </Button>
                 </div>
               )}
             </CardContent>

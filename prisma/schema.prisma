@@ -6,8 +6,9 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 enum Country {
@@ -22,12 +23,33 @@ enum AssetType {
 }
 
 model User {
-  id           String   @id @default(cuid())
-  email        String   @unique
+  id           String               @id @default(cuid())
+  email        String               @unique
   passwordHash String
   name         String?
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+  transactions FinanceTransaction[]
+  positions    Position[]
+}
+
+model Position {
+  id           String   @id @default(cuid())
+  userId       String
+  symbol       String
+  name         String
+  quantity     Float
+  avgCost      Float
+  currency     String   @default("USD")
+  purchaseDate DateTime
+  notes        String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([symbol])
 }
 
 model Asset {
@@ -86,12 +108,16 @@ model Share {
   id             String   @id @default(cuid())
   symbol         String   @unique
   name           String
+  sector         String?
   receitaLiquida Float?
   lucroLiquido   Float?
   roe            Float?
   margemLiquida  Float?
   debitEbitda    Float?
+  ebitda         Float?
   dividendo      Float?
+  passesFilter   Boolean  @default(false)
+  period         String?
   notes          String?
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
@@ -99,13 +125,23 @@ model Share {
 
 model FinanceTransaction {
   id        String   @id @default(cuid())
+  // Nullable for migration compatibility with pre-auth records (721 rows exist).
+  // New records always include userId (enforced at the application layer).
+  // Making this non-nullable requires a data migration first — see the
+  // migration SQL file for the safe path.
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
   date      DateTime
+  category  String   @default("Expense")
   tag       String
   title     String
   currency  String   @default("USD")
   amount    Float
   createdAt DateTime @default(now())
 
+  @@index([userId])
+  @@index([userId, date])
   @@index([tag])
   @@index([date])
+  @@index([category])
 }
