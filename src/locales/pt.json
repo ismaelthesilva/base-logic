@@ -260,7 +260,6 @@
     "title": "Trabalho que Entrega Resultados",
     "intro": "Quatro produtos lançados pela Base Logic Labs e o trabalho de crescimento por trás deles.",
     "does": "O que faz",
-    "builtWith": "Construído com",
     "details": [
       {
         "highlights": [
@@ -268,8 +267,7 @@
           "Biblioteca de exercícios com demonstrações em vídeo",
           "Planos de força e recuperação para o tatame",
           "Vídeos de técnica e plano de jogo personalizado"
-        ],
-        "stack": ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Stripe"]
+        ]
       },
       {
         "highlights": [
@@ -278,8 +276,7 @@
           "Sugestões de recuperação conforme o que foi treinado",
           "Desafios mensais e acompanhamento do peso corporal",
           "Gestão de coach e aluno"
-        ],
-        "stack": ["Next.js", "TypeScript", "PostgreSQL", "Stripe"]
+        ]
       },
       {
         "highlights": [
@@ -288,8 +285,7 @@
           "Retorno real acompanhado ao longo do tempo",
           "11 idiomas, incluindo árabe da direita para a esquerda",
           "Código aberto (AGPL-3.0), com seus dados guardados localmente"
-        ],
-        "stack": []
+        ]
       },
       {
         "highlights": [
@@ -297,8 +293,7 @@
           "Planos de estudo guiados e cursos",
           "Biblioteca de livros, música e sermões",
           "Versículo do dia e acompanhamento de progresso"
-        ],
-        "stack": []
+        ]
       }
     ],
     "moreTitle": "Mais trabalhos",
@@ -383,7 +378,10 @@
       ],
       "intro": "Apps que eu projeto, construo e opero: cada um é um produto vertical, com público e marca próprios.",
       "platformLabel": "Plataformas",
-      "more": "Mais sobre cada projeto"
+      "more": "Mais sobre cada projeto",
+      "builtWith": "Construído com",
+      "visit": "Abrir o produto",
+      "caseStudy": "Caso completo"
     },
     "about": {
       "title": "Engenharia, apoiada pela",
@@ -394,54 +392,131 @@
     "stack": {
       "title": "A stack,",
       "titleHighlight": "sem surpresas.",
-      "items": [
+      "groupBuild": "Construir",
+      "groupGrow": "Crescer",
+      "description": "Tudo o que é preciso para lançar um produto e colocá-lo diante dos clientes: engenharia, apps, pagamentos, marketing e copy.",
+      "build": [
         {
+          "id": "nextjs",
           "name": "Next.js",
           "description": "Framework React de nível de produção para apps web modernos"
         },
         {
+          "id": "typescript",
           "name": "TypeScript",
           "description": "Código tipado para confiabilidade de nível empresarial"
         },
         {
+          "id": "rust",
+          "name": "Rust",
+          "description": "Linguagem de sistemas segura em memória para núcleos rápidos e confiáveis"
+        },
+        {
+          "id": "node",
           "name": "Node.js",
           "description": "Runtime JavaScript de alto desempenho no servidor"
         },
         {
+          "id": "postgresql",
           "name": "PostgreSQL",
           "description": "Banco de dados robusto para arquitetura de dados escalável"
         },
         {
+          "id": "prisma",
           "name": "Prisma",
           "description": "ORM tipado com fluxo de migrações limpo"
         },
         {
+          "id": "neon",
           "name": "Neon",
           "description": "Postgres serverless que escala a zero"
         },
         {
+          "id": "tailwind",
           "name": "Tailwind CSS",
           "description": "CSS utilitário para desenvolver interfaces com rapidez"
         },
         {
+          "id": "expo",
+          "name": "Expo",
+          "description": "Apps React Native para iOS e Android a partir de um só código"
+        },
+        {
+          "id": "ios",
+          "name": "iOS",
+          "description": "Apps na App Store com sensação nativa"
+        },
+        {
+          "id": "android",
+          "name": "Android",
+          "description": "Apps no Google Play, feitos para qualquer tamanho de tela"
+        },
+        {
+          "id": "stripe",
           "name": "Stripe",
           "description": "Infraestrutura de pagamentos para assinaturas e checkout"
         },
         {
-          "name": "Supabase",
-          "description": "Autenticação, storage e tempo real sobre Postgres open source"
-        },
-        {
+          "id": "vercel",
           "name": "Vercel",
           "description": "Deploy na borda para o melhor desempenho"
         },
         {
-          "name": "Anthropic",
-          "description": "API do Claude para recursos inteligentes nos produtos"
+          "id": "cloudflare",
+          "name": "Cloudflare",
+          "description": "DNS, segurança de borda e limite de requisições na frente de cada app"
         },
         {
+          "id": "github",
           "name": "GitHub",
           "description": "Controle de versão e CI para entrega contínua"
+        },
+        {
+          "id": "anthropic",
+          "name": "Anthropic",
+          "description": "API do Claude para recursos inteligentes nos produtos"
+        }
+      ],
+      "grow": [
+        {
+          "id": "marketing",
+          "name": "Marketing Digital",
+          "description": "Estratégia de aquisição paga, orgânica e por e-mail"
+        },
+        {
+          "id": "copy",
+          "name": "Copywriting",
+          "description": "Ofertas, landing pages e páginas de venda que convertem"
+        },
+        {
+          "id": "funnels",
+          "name": "Funis de Vendas",
+          "description": "Funis construídos sobre frameworks comprovados, do gancho ao checkout"
+        },
+        {
+          "id": "vsl",
+          "name": "VSL e Vídeo",
+          "description": "Vídeos de vendas e anúncios, editados de forma programática"
+        },
+        {
+          "id": "meta",
+          "name": "Meta Ads",
+          "description": "Teste de criativos e escala no Facebook e Instagram"
+        },
+        {
+          "id": "seo",
+          "name": "SEO",
+          "description": "Otimização de busca e de páginas de loja, incluindo Amazon KDP"
+        },
+        {
+          "id": "hotmart",
+          "name": "Hotmart",
+          "description": "Entrega de cursos e produtos digitais com checkout"
+        },
+        {
+          "id": "resend",
+          "name": "Automação de E-mail",
+          "description": "E-mails transacionais e de nutrição que chegam"
         }
       ]
     },
@@ -450,6 +525,14 @@
       "Página inicial da plataforma BJJChamp",
       "Página inicial do e-commerce Soute Doces"
     ],
-    "visit": "Ver o trabalho"
+    "visit": "Ver o trabalho",
+    "tape": [
+      "Rust",
+      "iOS e Android",
+      "Stripe",
+      "Next.js",
+      "Copywriting",
+      "Marketing Digital"
+    ]
   }
 }

@@ -3,10 +3,22 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Clapperboard,
+  Filter,
+  Megaphone,
+  PenTool,
+  Search,
+  ShoppingCart,
+  type LucideIcon,
+} from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Footer from "@/components/Footer";
 import { DeveloperFooter } from "@/components/FooterDev";
+import ProjectPanel, { TechLogo } from "@/components/ProjectPanel";
+import { projects } from "@/lib/projects";
 import "./home.css";
 
 type WorkProject = {
@@ -17,78 +29,43 @@ type WorkProject = {
   cta: string;
 };
 
-type StackItem = { name: string; description: string };
+type StackItem = { id: string; name: string; description: string };
 
-// Assets and routing live here; the copy lives in the locale files.
-const workMeta = [
-  { slug: "bjj-champ", image: "/bjjchamp/bjjchamp-social.webp" },
-  { slug: "jfit", image: "/jfit/jfit-social.webp" },
-  { slug: "fructus", image: "/fructus/fructus-social.webp" },
-  { slug: "veni", image: "/veni/veni-social.webp" },
-] as const;
-
-// `color` undefined = monochrome mark that follows the theme ink.
-const stackLogos: Record<string, { file: string; color?: string }> = {
-  "Next.js": { file: "nextdotjs" },
-  TypeScript: { file: "typescript", color: "#3178c6" },
-  "Node.js": { file: "nodedotjs", color: "#5fa04e" },
-  PostgreSQL: { file: "postgresql", color: "#4169e1" },
-  Prisma: { file: "prisma" },
-  Neon: { file: "neon", color: "#2fbf85" },
-  "Tailwind CSS": { file: "tailwindcss", color: "#06b6d4" },
-  Stripe: { file: "stripe", color: "#635bff" },
-  Supabase: { file: "supabase", color: "#3fcf8e" },
-  Vercel: { file: "vercel" },
-  Anthropic: { file: "anthropic" },
-  GitHub: { file: "github" },
+// Brand marks for the Build group. `color` undefined = monochrome mark that
+// follows the text colour.
+const buildLogos: Record<string, { file: string; color?: string }> = {
+  nextjs: { file: "nextdotjs" },
+  typescript: { file: "typescript", color: "#3178c6" },
+  rust: { file: "rust" },
+  node: { file: "nodedotjs", color: "#5fa04e" },
+  postgresql: { file: "postgresql", color: "#5b8def" },
+  prisma: { file: "prisma" },
+  neon: { file: "neon", color: "#34d59a" },
+  tailwind: { file: "tailwindcss", color: "#06b6d4" },
+  expo: { file: "expo" },
+  ios: { file: "ios" },
+  android: { file: "android", color: "#3ddc84" },
+  stripe: { file: "stripe", color: "#8b84ff" },
+  vercel: { file: "vercel" },
+  cloudflare: { file: "cloudflare", color: "#f38020" },
+  github: { file: "github" },
+  anthropic: { file: "anthropic" },
 };
 
-const fallbackWork: WorkProject[] = [
-  {
-    name: "BJJ Champ",
-    tagline: "Train smarter. Compete longer.",
-    description:
-      "Strength, recovery and game plans for BJJ athletes, built around the method of 2× BJJ World Champion Ismael Silva.",
-    tags: ["Vertical SaaS", "iOS · Android"],
-    cta: "Visit bjjchamp.net",
-  },
-  {
-    name: "JFit",
-    tagline: "Your workouts. Your weights. Your data.",
-    description: "The training app for lifters and their trainers.",
-    tags: ["Fitness SaaS", "iOS · Android"],
-    cta: "Visit jackiesouto.com",
-  },
-  {
-    name: "Fructus",
-    tagline: "Beautiful, simple and private.",
-    description: "A multi-currency investment tracker.",
-    tags: ["Fintech", "Web · iOS · Android"],
-    cta: "Explore Fructus",
-  },
-  {
-    name: "Veni Bible Study",
-    tagline: "Scripture, study and resources in one place.",
-    description: "A Bible study app for modern disciples.",
-    tags: ["Faith + study", "iOS · Android"],
-    cta: "",
-  },
-];
-
-const fallbackStack: StackItem[] = [
-  { name: "Next.js", description: "Production-grade React framework" },
-  { name: "TypeScript", description: "Type-safe code for reliability" },
-  { name: "Node.js", description: "Server-side JavaScript runtime" },
-  { name: "PostgreSQL", description: "Enterprise database" },
-  { name: "Prisma", description: "Type-safe ORM" },
-  { name: "Neon", description: "Serverless Postgres" },
-  { name: "Tailwind CSS", description: "Utility-first CSS" },
-  { name: "Stripe", description: "Payment infrastructure" },
-  { name: "Supabase", description: "Auth, storage and real-time" },
-  { name: "Vercel", description: "Edge deployment" },
-  { name: "Anthropic", description: "Claude API for AI features" },
-  { name: "GitHub", description: "Source control and CI" },
-];
+// Growth tools: brand mark where one exists, otherwise a plain icon.
+const growMarks: Record<
+  string,
+  { logo?: { file: string; color?: string }; icon?: LucideIcon }
+> = {
+  marketing: { icon: Megaphone },
+  copy: { icon: PenTool },
+  funnels: { icon: Filter },
+  vsl: { icon: Clapperboard },
+  meta: { logo: { file: "meta", color: "#3b8cff" } },
+  seo: { icon: Search },
+  hotmart: { icon: ShoppingCart },
+  resend: { logo: { file: "resend" } },
+};
 
 const serviceKeys = ["fullStack", "conversion", "speed"] as const;
 
@@ -113,6 +90,10 @@ const fallbackFeatures: Record<(typeof serviceKeys)[number], string[]> = {
   ],
 };
 
+function asArray<T>(value: unknown, fallback: T[] = []): T[] {
+  return Array.isArray(value) ? (value as T[]) : fallback;
+}
+
 /** Heading with an optional second part in the accent colour. */
 function Heading({ lead, accent }: { lead: string; accent?: string }) {
   return (
@@ -125,15 +106,17 @@ function Heading({ lead, accent }: { lead: string; accent?: string }) {
 export default function Home() {
   const { t } = useLanguage();
 
-  const translatedWork = t("home.work.projects");
-  const work: WorkProject[] = Array.isArray(translatedWork)
-    ? (translatedWork as WorkProject[])
-    : fallbackWork;
-
-  const translatedStack = t("home.stack.items");
-  const stack: StackItem[] = Array.isArray(translatedStack)
-    ? (translatedStack as StackItem[])
-    : fallbackStack;
+  const work = asArray<WorkProject>(t("home.work.projects"));
+  const build = asArray<StackItem>(t("home.stack.build"));
+  const grow = asArray<StackItem>(t("home.stack.grow"));
+  const tape = asArray<string>(t("home.tape"), [
+    "Rust",
+    "iOS and Android",
+    "Stripe",
+    "Next.js",
+    "Copywriting",
+    "Digital Marketing",
+  ]);
 
   const heroWords = String(t("hero.title")).split(" ");
   const heroLead = heroWords.slice(0, -1).join(" ");
@@ -147,66 +130,94 @@ export default function Home() {
   return (
     <div className="bl" suppressHydrationWarning>
       <main>
-        {/* Hero: the title leads, the shipped products sit beside the pitch */}
+        {/* Hero: the title leads, the products move underneath */}
         <section className="bl-hero">
           <div className="bl-wrap">
-            <h1
-              className="bl-display bl-enter"
-              style={{ ["--i" as string]: 0 }}
-            >
-              {heroLead} <em>{heroAccent}</em>
+            <h1 className="bl-display">
+              <span
+                className="bl-line bl-enter"
+                style={{ ["--i" as string]: 0 }}
+              >
+                {heroLead}
+              </span>
+              <span
+                className="bl-line bl-line--accent bl-enter"
+                style={{ ["--i" as string]: 1 }}
+              >
+                {heroAccent}
+              </span>
             </h1>
 
-            <div className="bl-hero-grid">
-              <div className="bl-hero-copy">
-                <p
-                  className="bl-lede bl-enter"
-                  style={{ ["--i" as string]: 1 }}
-                >
-                  {t("hero.description")}
-                </p>
-                <div
-                  className="bl-actions bl-enter"
-                  style={{ ["--i" as string]: 2 }}
-                >
-                  <Link href="/portfolio" className="bl-btn bl-btn--solid">
-                    {t("hero.ctaPrimary")}
-                    <ArrowRight size={18} aria-hidden="true" />
-                  </Link>
-                  <Link href="/contact" className="bl-btn bl-btn--ghost">
-                    {t("hero.ctaSecondary")}
-                  </Link>
-                </div>
-              </div>
-
-              <ul
-                className="bl-index bl-enter"
+            <div className="bl-hero-row">
+              <p className="bl-lede bl-enter" style={{ ["--i" as string]: 2 }}>
+                {t("hero.description")}
+              </p>
+              <div
+                className="bl-actions bl-enter"
                 style={{ ["--i" as string]: 3 }}
               >
-                {workMeta.map((meta, i) => {
-                  const project = work[i] ?? fallbackWork[i];
-                  return (
-                    <li key={meta.slug}>
-                      <Link href={`/portfolio#${meta.slug}`}>
-                        <strong>{project.name}</strong>
-                        <span>{project.tags[0]}</span>
-                        <ArrowRight size={18} aria-hidden="true" />
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
+                <Link href="/portfolio" className="bl-btn bl-btn--solid">
+                  {t("hero.ctaPrimary")}
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+                <Link href="/contact" className="bl-btn bl-btn--ghost">
+                  {t("hero.ctaSecondary")}
+                </Link>
+              </div>
             </div>
+          </div>
 
-            <ul className="bl-facts">
-              <li>{t("hero.socialProof.leadership")}</li>
-              <li>{t("hero.socialProof.champion")}</li>
-              <li>{t("hero.socialProof.global")}</li>
-            </ul>
+          <div
+            className="bl-reel bl-enter"
+            style={{ ["--i" as string]: 4 }}
+            aria-label={String(t("home.work.title"))}
+          >
+            <div className="bl-reel-track">
+              {[0, 1].map((copy) =>
+                projects.map((meta, i) => {
+                  const project = work[i];
+                  const label = project
+                    ? `${project.name}: ${project.tagline}`
+                    : meta.slug;
+                  return (
+                    <Link
+                      key={`${copy}-${meta.slug}`}
+                      href={`#${meta.slug}`}
+                      className="bl-media bl-reel-item"
+                      aria-label={label}
+                      aria-hidden={copy === 1 ? true : undefined}
+                      tabIndex={copy === 1 ? -1 : undefined}
+                    >
+                      <Image
+                        src={meta.image}
+                        alt={copy === 0 ? label : ""}
+                        width={2688}
+                        height={1512}
+                        sizes="(max-width: 767px) 300px, 600px"
+                        priority={copy === 0 && i < 2}
+                      />
+                    </Link>
+                  );
+                })
+              )}
+            </div>
           </div>
         </section>
 
-        {/* Work: one image per product */}
+        {/* Tape: what the studio does, always moving */}
+        <div className="bl-tape" aria-hidden="true">
+          <div className="bl-tape-track">
+            {[0, 1, 2, 3].map((copy) => (
+              <div className="bl-tape-group" key={copy}>
+                {tape.map((word) => (
+                  <span key={word}>{word}</span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Work: each product in its own colours */}
         <section className="bl-sec" id="work">
           <div className="bl-wrap">
             <div className="bl-head">
@@ -228,32 +239,25 @@ export default function Home() {
               </Link>
             </div>
 
-            <ul className="bl-work-grid">
-              {workMeta.map((meta, i) => {
-                const project = work[i] ?? fallbackWork[i];
+            <div className="bl-panels">
+              {projects.map((meta, i) => {
+                const project = work[i];
+                if (!project) return null;
                 return (
-                  <li className="bl-work-item" key={meta.slug}>
-                    <Link
-                      href={`/portfolio#${meta.slug}`}
-                      className="bl-media"
-                      aria-label={`${project.name}: ${project.tagline}`}
-                    >
-                      <Image
-                        src={meta.image}
-                        alt={`${project.name}: ${project.tagline}`}
-                        width={2688}
-                        height={1512}
-                        sizes="(max-width: 767px) 92vw, 580px"
-                      />
-                    </Link>
-                    <div>
-                      <h3 className="bl-display">{project.name}</h3>
-                      <p>{project.tagline}</p>
-                    </div>
-                  </li>
+                  <ProjectPanel
+                    key={meta.slug}
+                    meta={meta}
+                    name={project.name}
+                    tagline={project.tagline}
+                    description={project.description}
+                    builtWith={String(t("home.work.builtWith"))}
+                    visitLabel={String(t("home.work.visit"))}
+                    caseHref={`/portfolio#${meta.slug}`}
+                    caseLabel={String(t("home.work.caseStudy"))}
+                  />
                 );
               })}
-            </ul>
+            </div>
           </div>
         </section>
 
@@ -270,23 +274,20 @@ export default function Home() {
               <p className="bl-lede">{t("services.description")}</p>
             </div>
             <ul className="bl-services">
-              {serviceKeys.map((key) => {
-                const features = t(`services.${key}.features`);
-                return (
-                  <li className="bl-service" key={key}>
-                    <h3 className="bl-display">{t(`services.${key}.title`)}</h3>
-                    <p>{t(`services.${key}.description`)}</p>
-                    <ul>
-                      {(Array.isArray(features)
-                        ? (features as string[])
-                        : fallbackFeatures[key]
-                      ).map((feature) => (
-                        <li key={feature}>{feature}</li>
-                      ))}
-                    </ul>
-                  </li>
-                );
-              })}
+              {serviceKeys.map((key) => (
+                <li className="bl-service" key={key}>
+                  <h3 className="bl-display">{t(`services.${key}.title`)}</h3>
+                  <p>{t(`services.${key}.description`)}</p>
+                  <ul>
+                    {asArray<string>(
+                      t(`services.${key}.features`),
+                      fallbackFeatures[key]
+                    ).map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
             </ul>
           </div>
         </section>
@@ -301,7 +302,7 @@ export default function Home() {
                   alt={t("home.about.alt")}
                   width={1000}
                   height={1000}
-                  sizes="(max-width: 767px) 70vw, 380px"
+                  sizes="(max-width: 767px) 70vw, 460px"
                 />
               </div>
               <div className="bl-about-copy">
@@ -326,7 +327,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Stack: official marks, one cell each */}
+        {/* Stack: what we build with, and what we grow with */}
         <section className="bl-sec" id="stack">
           <div className="bl-wrap">
             <div className="bl-head">
@@ -336,32 +337,61 @@ export default function Home() {
                   accent={t("home.stack.titleHighlight")}
                 />
               </h2>
-              <p className="bl-lede">{t("technologies.description")}</p>
+              <p className="bl-lede">{t("home.stack.description")}</p>
             </div>
-            <ul className="bl-stack-grid">
-              {stack.map((tech) => {
-                const logo = stackLogos[tech.name];
-                return (
-                  <li className="bl-tech" key={tech.name}>
-                    {logo ? (
-                      <span
-                        className="bl-logo"
-                        role="img"
-                        aria-label={`${tech.name} logo`}
-                        style={
-                          {
-                            "--src": `url(/logos/${logo.file}.svg)`,
-                            ...(logo.color ? { "--c": logo.color } : {}),
-                          } as React.CSSProperties
-                        }
-                      />
-                    ) : null}
-                    <strong>{tech.name}</strong>
-                    <p>{tech.description}</p>
-                  </li>
-                );
-              })}
-            </ul>
+
+            <div className="bl-stack-group">
+              <h3 className="bl-display">{t("home.stack.groupBuild")}</h3>
+              <ul className="bl-stack-grid">
+                {build.map((tech) => {
+                  const logo = buildLogos[tech.id];
+                  return (
+                    <li className="bl-tech" key={tech.id}>
+                      {logo ? (
+                        <TechLogo
+                          file={logo.file}
+                          color={logo.color}
+                          size={40}
+                        />
+                      ) : null}
+                      <strong>{tech.name}</strong>
+                      <p>{tech.description}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            <div className="bl-stack-group">
+              <h3 className="bl-display">{t("home.stack.groupGrow")}</h3>
+              <ul className="bl-stack-grid">
+                {grow.map((tool) => {
+                  const mark = growMarks[tool.id];
+                  const Icon = mark?.icon;
+                  return (
+                    <li className="bl-tech" key={tool.id}>
+                      {mark?.logo ? (
+                        <TechLogo
+                          file={mark.logo.file}
+                          color={mark.logo.color}
+                          size={40}
+                        />
+                      ) : Icon ? (
+                        <span className="bl-tech-icon">
+                          <Icon
+                            size={40}
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                          />
+                        </span>
+                      ) : null}
+                      <strong>{tool.name}</strong>
+                      <p>{tool.description}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
         </section>
 

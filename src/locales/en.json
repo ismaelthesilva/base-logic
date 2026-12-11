@@ -260,7 +260,6 @@
     "title": "Work That Delivers Results",
     "intro": "Four products shipped under Base Logic Labs, and the growth work behind them.",
     "does": "What it does",
-    "builtWith": "Built with",
     "details": [
       {
         "highlights": [
@@ -268,8 +267,7 @@
           "Exercise library with motion demos",
           "Strength and recovery plans for the mat",
           "Technique videos and a personalized game plan"
-        ],
-        "stack": ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Stripe"]
+        ]
       },
       {
         "highlights": [
@@ -278,8 +276,7 @@
           "Recovery prompts based on what you trained",
           "Monthly challenges and body-weight tracking",
           "Coach and client management"
-        ],
-        "stack": ["Next.js", "TypeScript", "PostgreSQL", "Stripe"]
+        ]
       },
       {
         "highlights": [
@@ -288,8 +285,7 @@
           "Real-return tracking over time",
           "11 languages, including right-to-left Arabic",
           "Open source (AGPL-3.0), with your data kept local"
-        ],
-        "stack": []
+        ]
       },
       {
         "highlights": [
@@ -297,8 +293,7 @@
           "Guided study plans and courses",
           "Library of books, music and sermons",
           "Daily verse and progress tracking"
-        ],
-        "stack": []
+        ]
       }
     ],
     "moreTitle": "More work",
@@ -383,7 +378,10 @@
       ],
       "intro": "Apps I design, build and run: each one a vertical product with its own audience and its own brand.",
       "platformLabel": "Platforms",
-      "more": "More about each project"
+      "more": "More about each project",
+      "builtWith": "Built with",
+      "visit": "Open the product",
+      "caseStudy": "Full case"
     },
     "about": {
       "title": "Engineering, backed by",
@@ -394,54 +392,131 @@
     "stack": {
       "title": "The stack,",
       "titleHighlight": "no surprises.",
-      "items": [
+      "groupBuild": "Build",
+      "groupGrow": "Grow",
+      "description": "Everything it takes to ship a product and put it in front of customers: engineering, apps, payments, marketing and copy.",
+      "build": [
         {
+          "id": "nextjs",
           "name": "Next.js",
           "description": "Production-grade React framework for modern web apps"
         },
         {
+          "id": "typescript",
           "name": "TypeScript",
           "description": "Type-safe code for enterprise reliability"
         },
         {
+          "id": "rust",
+          "name": "Rust",
+          "description": "Memory-safe systems language for fast, dependable cores"
+        },
+        {
+          "id": "node",
           "name": "Node.js",
           "description": "High-performance server-side JavaScript runtime"
         },
         {
+          "id": "postgresql",
           "name": "PostgreSQL",
           "description": "Enterprise database for scalable data architecture"
         },
         {
+          "id": "prisma",
           "name": "Prisma",
           "description": "Type-safe ORM with a clean migration workflow"
         },
         {
+          "id": "neon",
           "name": "Neon",
           "description": "Serverless Postgres that scales to zero"
         },
         {
+          "id": "tailwind",
           "name": "Tailwind CSS",
           "description": "Utility-first CSS for rapid UI development"
         },
         {
+          "id": "expo",
+          "name": "Expo",
+          "description": "React Native apps for iOS and Android from one codebase"
+        },
+        {
+          "id": "ios",
+          "name": "iOS",
+          "description": "Apps on the App Store with a native feel"
+        },
+        {
+          "id": "android",
+          "name": "Android",
+          "description": "Apps on Google Play, built for every screen size"
+        },
+        {
+          "id": "stripe",
           "name": "Stripe",
           "description": "Payment infrastructure for subscriptions and checkout"
         },
         {
-          "name": "Supabase",
-          "description": "Auth, storage and real-time on open-source Postgres"
-        },
-        {
+          "id": "vercel",
           "name": "Vercel",
           "description": "Edge deployment for optimal performance"
         },
         {
-          "name": "Anthropic",
-          "description": "Claude API for intelligent product features"
+          "id": "cloudflare",
+          "name": "Cloudflare",
+          "description": "DNS, edge security and rate limiting in front of every app"
         },
         {
+          "id": "github",
           "name": "GitHub",
           "description": "Source control and CI for continuous deployment"
+        },
+        {
+          "id": "anthropic",
+          "name": "Anthropic",
+          "description": "Claude API for intelligent product features"
+        }
+      ],
+      "grow": [
+        {
+          "id": "marketing",
+          "name": "Digital Marketing",
+          "description": "Acquisition strategy across paid, organic and email"
+        },
+        {
+          "id": "copy",
+          "name": "Copywriting",
+          "description": "Offers, landing pages and sales pages that convert"
+        },
+        {
+          "id": "funnels",
+          "name": "Sales Funnels",
+          "description": "Funnels built on proven frameworks, from hook to checkout"
+        },
+        {
+          "id": "vsl",
+          "name": "VSL & Video",
+          "description": "Sales videos and ads, edited programmatically"
+        },
+        {
+          "id": "meta",
+          "name": "Meta Ads",
+          "description": "Creative testing and scaling on Facebook and Instagram"
+        },
+        {
+          "id": "seo",
+          "name": "SEO",
+          "description": "Search and store-listing optimization, Amazon KDP included"
+        },
+        {
+          "id": "hotmart",
+          "name": "Hotmart",
+          "description": "Course and digital-product delivery with checkout"
+        },
+        {
+          "id": "resend",
+          "name": "Email Automation",
+          "description": "Transactional and nurture email that lands"
         }
       ]
     },
@@ -450,6 +525,14 @@
       "BJJChamp platform home page",
       "Soute Doces e-commerce home page"
     ],
-    "visit": "Visit the work"
+    "visit": "Visit the work",
+    "tape": [
+      "Rust",
+      "iOS and Android",
+      "Stripe",
+      "Next.js",
+      "Copywriting",
+      "Digital Marketing"
+    ]
   }
 }
