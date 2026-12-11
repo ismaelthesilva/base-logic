@@ -212,7 +212,7 @@
 .bl-nav-cta:hover {
   background: var(--bl-accent-fill);
   border-color: var(--bl-accent-fill);
-  color: #fff;
+  color: #04141c;
 }
 
 .bl-nav-cta--ghost {

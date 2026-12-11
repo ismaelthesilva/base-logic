@@ -79,8 +79,10 @@
   --bl-muted: #a3a9b5;
   --bl-line: rgb(243 241 234 / 0.14);
   --bl-line-strong: rgb(243 241 234 / 0.32);
-  --bl-accent: #ff6a2b;
-  --bl-accent-fill: #ff5a1f;
+  --bl-accent: #3fd4f0;
+  --bl-accent-fill: #1fc4e6;
+  --bl-violet: #9ea3ff;
+  --bl-violet-fill: #5258e0;
 }
 
 @layer base {
