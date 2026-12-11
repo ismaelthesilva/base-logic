@@ -20,6 +20,9 @@ const fallbackFeatures = [
 
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState<
+    { type: "idle" } | { type: "success" } | { type: "error"; message: string }
+  >({ type: "idle" });
   const { t } = useLanguage();
 
   const features = t("contact.features");
@@ -29,9 +32,34 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
     setIsSubmitting(true);
-    // Simulate form submission
-    setTimeout(() => setIsSubmitting(false), 2000);
+    setStatus({ type: "idle" });
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(data.entries())),
+      });
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setStatus({
+          type: "error",
+          message: result.error ?? "Something went wrong. Please try again.",
+        });
+      } else {
+        form.reset();
+        setStatus({ type: "success" });
+      }
+    } catch {
+      setStatus({
+        type: "error",
+        message: "Network error. Please try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const info = [
@@ -105,6 +133,17 @@ export default function Contact() {
                 />
               </div>
 
+              <div className="bl-hp" aria-hidden="true">
+                <label htmlFor="website">Website</label>
+                <input
+                  type="text"
+                  id="website"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+
               <button
                 type="submit"
                 className="bl-btn bl-btn--solid"
@@ -119,6 +158,20 @@ export default function Contact() {
                   </>
                 )}
               </button>
+
+              <p
+                className={`bl-form-status${
+                  status.type === "error" ? " is-error" : ""
+                }`}
+                role="status"
+                aria-live="polite"
+              >
+                {status.type === "success"
+                  ? "Message sent. I will reply within 24 hours."
+                  : status.type === "error"
+                  ? status.message
+                  : ""}
+              </p>
             </form>
 
             <aside className="bl-contact-side">
