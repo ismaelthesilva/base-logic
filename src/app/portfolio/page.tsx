@@ -1,12 +1,13 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Footer from "@/components/Footer";
 import { DeveloperFooter } from "@/components/FooterDev";
+import ProjectPanel from "@/components/ProjectPanel";
+import { projects } from "@/lib/projects";
 import "../home.css";
 
 type WorkProject = {
@@ -17,7 +18,7 @@ type WorkProject = {
   cta: string;
 };
 
-type Detail = { highlights: string[]; stack: string[] };
+type Detail = { highlights: string[] };
 
 type More = {
   name: string;
@@ -27,25 +28,6 @@ type More = {
   url: string;
   cta: string;
 };
-
-const projects = [
-  {
-    slug: "bjj-champ",
-    image: "/bjjchamp/bjjchamp-social.webp",
-    href: "https://bjjchamp.net",
-  },
-  {
-    slug: "jfit",
-    image: "/jfit/jfit-social.webp",
-    href: "https://jackiesouto.com",
-  },
-  {
-    slug: "fructus",
-    image: "/fructus/fructus-social.webp",
-    href: "/fructus",
-  },
-  { slug: "veni", image: "/veni/veni-social.webp", href: null },
-] as const;
 
 function asArray<T>(value: unknown): T[] {
   return Array.isArray(value) ? (value as T[]) : [];
@@ -75,101 +57,28 @@ export default function Portfolio() {
           </div>
         </section>
 
-        {projects.map((meta, i) => {
-          const project = work[i];
-          if (!project) return null;
-          const detail = details[i];
-          const external = meta.href?.startsWith("http");
-          const image = (
-            <Image
-              src={meta.image}
-              alt={`${project.name}: ${project.tagline}`}
-              width={2688}
-              height={1512}
-              sizes="(max-width: 1240px) 92vw, 1200px"
-              priority={i === 0}
-            />
-          );
-
-          return (
-            <section className="bl-pj" id={meta.slug} key={meta.slug}>
-              <div className="bl-wrap">
-                {meta.href ? (
-                  external ? (
-                    <a
-                      className="bl-media"
-                      href={meta.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={project.cta || project.name}
-                    >
-                      {image}
-                    </a>
-                  ) : (
-                    <Link
-                      className="bl-media"
-                      href={meta.href}
-                      aria-label={project.cta || project.name}
-                    >
-                      {image}
-                    </Link>
-                  )
-                ) : (
-                  <div className="bl-media">{image}</div>
-                )}
-
-                <div className="bl-pj-body">
-                  <div className="bl-pj-main">
-                    <h2 className="bl-display">{project.name}</h2>
-                    <p className="bl-pj-tag">{project.tagline}</p>
-                    <p className="bl-pj-desc">{project.description}</p>
-                    {meta.href && project.cta ? (
-                      external ? (
-                        <a
-                          className="bl-link bl-link--drawn bl-pj-link"
-                          href={meta.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {project.cta}
-                          <ArrowUpRight size={16} aria-hidden="true" />
-                        </a>
-                      ) : (
-                        <Link
-                          className="bl-link bl-link--drawn bl-pj-link"
-                          href={meta.href}
-                        >
-                          {project.cta}
-                          <ArrowRight size={16} aria-hidden="true" />
-                        </Link>
-                      )
-                    ) : null}
-                  </div>
-
-                  <div className="bl-pj-side">
-                    {detail ? (
-                      <>
-                        <h3>{t("portfolio.does")}</h3>
-                        <ul className="bl-checks">
-                          {detail.highlights.map((item) => (
-                            <li key={item}>{item}</li>
-                          ))}
-                        </ul>
-                      </>
-                    ) : null}
-                    <ul className="bl-tags" aria-label={project.name}>
-                      {[...project.tags, ...(detail?.stack ?? [])].map(
-                        (tag) => (
-                          <li key={tag}>{tag}</li>
-                        )
-                      )}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </section>
-          );
-        })}
+        <section className="bl-pf-panels">
+          <div className="bl-wrap bl-panels">
+            {projects.map((meta, i) => {
+              const project = work[i];
+              if (!project) return null;
+              return (
+                <ProjectPanel
+                  key={meta.slug}
+                  meta={meta}
+                  name={project.name}
+                  tagline={project.tagline}
+                  description={project.description}
+                  builtWith={String(t("home.work.builtWith"))}
+                  visitLabel={String(t("home.work.visit"))}
+                  highlights={details[i]?.highlights}
+                  highlightsLabel={String(t("portfolio.does"))}
+                  priority={i === 0}
+                />
+              );
+            })}
+          </div>
+        </section>
 
         <section className="bl-sec" id="more">
           <div className="bl-wrap">
