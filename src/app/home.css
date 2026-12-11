@@ -281,6 +281,10 @@
   white-space: nowrap;
 }
 
+.bl-tape-group span:nth-child(even)::after {
+  background: var(--bl-violet-fill);
+}
+
 .bl-tape-group span::after {
   content: "";
   width: 10px;
@@ -692,7 +696,7 @@
 }
 
 .bl-tech-icon {
-  color: var(--bl-accent);
+  color: var(--bl-violet);
   display: inline-flex;
 }
 
@@ -717,19 +721,19 @@
 /* ---------- Close ---------- */
 
 .bl-close {
-  background: var(--bl-accent-fill);
-  color: #0b0d12;
+  background: var(--bl-violet-fill);
+  color: #fff;
   border-top: 0;
 }
 
 .bl-close .bl-lede,
 .bl-close .bl-meta,
 .bl-close .bl-note {
-  color: rgb(11 13 18 / 0.78);
+  color: rgb(255 255 255 / 0.86);
 }
 
 .bl-close .bl-display em {
-  color: #fff;
+  color: #a6f1ff;
 }
 
 .bl-close h2 {
@@ -739,15 +743,15 @@
 }
 
 .bl-close .bl-btn--solid {
-  background: #0b0d12;
-  border-color: #0b0d12;
-  color: #f4f6fa;
+  background: #fff;
+  border-color: #fff;
+  color: #1c2070;
 }
 
 .bl-close .bl-btn--solid:hover {
-  background: #fff;
-  border-color: #fff;
-  color: #0b0d12;
+  background: var(--bl-accent-fill);
+  border-color: var(--bl-accent-fill);
+  color: #04141c;
 }
 
 .bl-close-row {
@@ -765,7 +769,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 2.5rem;
-  border-top: 1px solid rgb(11 13 18 / 0.28);
+  border-top: 1px solid rgb(255 255 255 / 0.35);
   font-size: 0.9375rem;
   font-weight: 550;
 }

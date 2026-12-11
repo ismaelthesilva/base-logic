@@ -59,12 +59,12 @@
 }
 
 .bl-step-no {
+  color: var(--bl-violet);
   font-family: var(--font-display), var(--font-geist-sans), sans-serif;
   font-weight: 800;
   font-variation-settings: "wdth" 112;
   font-size: clamp(2.5rem, 4vw, 3.5rem);
   line-height: 1;
-  color: var(--bl-accent);
 }
 
 .bl-step h3 {
@@ -269,7 +269,7 @@
 
 .bl-quote-result {
   margin: 0;
-  color: var(--bl-accent);
+  color: var(--bl-violet);
   font-weight: 650;
 }
 
@@ -418,14 +418,14 @@
 }
 
 .bl-close .bl-btn--ghost {
-  color: #0b0d12;
-  border-color: rgb(11 13 18 / 0.5);
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.6);
 }
 
 .bl-close .bl-btn--ghost:hover {
-  background: #0b0d12;
-  border-color: #0b0d12;
-  color: #f4f6fa;
+  background: #fff;
+  border-color: #fff;
+  color: #1c2070;
 }
 
 @media (max-width: 1023px) {
