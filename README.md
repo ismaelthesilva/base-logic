@@ -59,8 +59,8 @@ Base Logic Labs is a Vertical SaaS studio based in Auckland, New Zealand, workin
 ## Getting started
 
 ```bash
-git clone https://github.com/ismaelthesilva/ismacopy.git
-cd ismacopy
+git clone https://github.com/ismaelthesilva/base-logic.git
+cd base-logic
 npm install
 cp .env.example .env   # then fill in the values
 npm run db:generate
